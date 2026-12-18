@@ -1,4 +1,6 @@
 #!/bin/bash
+# Purpose: build contract WASM and enforce the configured upload-size budget.
+# Set WASM_SIZE_BUDGET to use a stricter threshold than the network maximum.
 set -e
 
 # Strict error handling: exit on any error or undefined variable

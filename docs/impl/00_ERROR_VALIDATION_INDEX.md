@@ -16,6 +16,36 @@
 
 ---
 
+## Contract Error References
+
+The workspace has 15 contract packages. This index points to each package's
+typed error definition; entries marked **Stub** are source references only and
+do not yet have a dedicated contract error guide.
+
+| Contract | Error definition | Coverage |
+|----------|------------------|----------|
+| admin | [`src/lib.rs`](../../contracts/admin/src/lib.rs) | Stub |
+| allowlist | [`src/err.rs`](../../contracts/allowlist/src/err.rs) | Stub |
+| analytics | [`src/errors.rs`](../../contracts/analytics/src/errors.rs) | Stub |
+| auction | [`src/lib.rs`](../../contracts/auction/src/lib.rs) | Stub |
+| betting | [`src/lib.rs`](../../contracts/betting/src/lib.rs) | Stub |
+| disputes | [`src/lib.rs`](../../contracts/disputes/src/lib.rs) | Stub |
+| fees | [`src/errors.rs`](../../contracts/fees/src/errors.rs) | Stub |
+| markets | [`src/errors.rs`](../../contracts/markets/src/errors.rs) | Stub |
+| migrate | [`src/lib.rs`](../../contracts/migrate/src/lib.rs) | Stub |
+| monitor | [`src/errors.rs`](../../contracts/monitor/src/errors.rs) | Stub |
+| oracles | [`src/lib.rs`](../../contracts/oracles/src/lib.rs) | Stub |
+| predictify-hybrid | [`src/errors/mod.rs`](../../contracts/predictify-hybrid/src/errors/mod.rs), [`src/admin/mod.rs`](../../contracts/predictify-hybrid/src/admin/mod.rs) | Stub |
+| reporting | [`src/err.rs`](../../contracts/reporting/src/err.rs) | Stub |
+| resolution | [`src/errors.rs`](../../contracts/resolution/src/errors.rs) | Stub |
+| validators | [`src/errors.rs`](../../contracts/validators/src/errors.rs) | Stub |
+
+Use the linked source as the authoritative list of error variants and codes.
+Add a contract-specific guide and replace its **Stub** marker when detailed
+error explanations and validation paths are documented.
+
+---
+
 ## 📚 Document Descriptions
 
 ### 1. ERROR_VALIDATION_QUICKSTART.md ⚡

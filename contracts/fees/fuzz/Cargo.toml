@@ -15,3 +15,7 @@ soroban-sdk = { workspace = true, features = ["testutils"] }
 [[bin]]
 name = "main"
 path = "targets/main.rs"
+
+[[bin]]
+name = "collect_fees"
+path = "targets/collect_fees.rs"

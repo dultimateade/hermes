@@ -54,7 +54,7 @@ Added libfuzzer-based fuzz targets for the markets and fees contracts to improve
 
 #### `/workspaces/hermes/contracts/fees/fuzz/Cargo.toml`
 - Configured libfuzzer-sys and fees dependency
-- Set up single binary target: `collect_fees`
+- Registered binary targets: `main` and `collect_fees`
 
 #### `/workspaces/hermes/contracts/fees/fuzz/targets/collect_fees.rs`
 - **Coverage**: Fuzzes the `collect_fees` entrypoint with various fee configurations
