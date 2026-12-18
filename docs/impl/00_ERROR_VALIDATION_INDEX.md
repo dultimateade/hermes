@@ -1,5 +1,29 @@
 # Error Validation System — Documentation Index
 
+## Contract Error Catalog Coverage
+
+The workspace has 15 contracts. Existing contract-specific catalogs are linked
+below; each `Stub` row identifies the catalog page to add when documenting that
+contract's errors.
+
+| Contract | Error catalog |
+|----------|---------------|
+| admin | Stub: `docs/errors/admin.md` |
+| allowlist | Stub: `docs/errors/allowlist.md` |
+| analytics | Stub: `docs/errors/analytics.md` |
+| auction | Stub: `docs/errors/auction.md` |
+| betting | Stub: `docs/errors/betting.md` |
+| disputes | Stub: `docs/errors/disputes.md` |
+| fees | Stub: `docs/errors/fees.md` |
+| markets | [markets.md](../errors/markets.md) |
+| migrate | Stub: `docs/errors/migrate.md` |
+| monitor | Stub: `docs/errors/monitor.md` |
+| oracles | Stub: `docs/errors/oracles.md` |
+| predictify-hybrid | [predictify-hybrid.md](../errors/predictify-hybrid.md) |
+| reporting | Stub: `docs/errors/reporting.md` |
+| resolution | Stub: `docs/errors/resolution.md` |
+| validators | Stub: `docs/errors/validators.md` |
+
 ## 📋 Quick Navigation
 
 ### 🚀 I want to...
