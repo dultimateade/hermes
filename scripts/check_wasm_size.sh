@@ -1,4 +1,9 @@
 #!/bin/bash
+# Builds a contract as WASM and checks the resulting artifact against the
+# Stellar upload-size budget. Run from a contract directory to check that
+# package, or from the workspace root to check the first discovered artifact.
+# This is separate from verify_contract_sync.sh, which compares deployed
+# staging and production bytecode with a locally built artifact.
 set -e
 
 # Strict error handling: exit on any error or undefined variable
