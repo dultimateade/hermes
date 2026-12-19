@@ -11,3 +11,7 @@ cargo-fuzz = true
 libfuzzer-sys = "0.4"
 oracles = { path = ".." }
 soroban-sdk = { workspace = true, features = ["testutils"] }
+
+[[bin]]
+name = "main"
+path = "targets/main.rs"

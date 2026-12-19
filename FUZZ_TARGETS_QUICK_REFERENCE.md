@@ -1,67 +1,44 @@
 # Fuzz Targets Quick Reference
 
-## Files Created (798 lines total)
+## Run the fuzz suite
 
-| File | Lines | Purpose |
-|------|-------|---------|
-| `contracts/markets/fuzz/Cargo.toml` | 22 | Fuzz infrastructure for markets |
-| `contracts/markets/fuzz/targets/place_bet.rs` | 219 | Fuzz target for `place_bet` entrypoint |
-| `contracts/markets/fuzz/targets/claim_winnings.rs` | 259 | Fuzz target for `claim_winnings` entrypoint |
-| `contracts/fees/fuzz/Cargo.toml` | 18 | Fuzz infrastructure for fees |
-| `contracts/fees/fuzz/targets/collect_fees.rs` | 280 | Fuzz target for `collect_fees` entrypoint |
+Run every registered fuzz target for 60 seconds each, sequentially:
 
-## Quick Start
-
-### Run individual fuzz targets:
 ```bash
-# Markets contract - place_bet (bet placement logic)
-cargo +nightly fuzz run --fuzz-dir contracts/markets/fuzz place_bet
-
-# Markets contract - claim_winnings (payout claim logic with CEI protection)
-cargo +nightly fuzz run --fuzz-dir contracts/markets/fuzz claim_winnings
-
-# Fees contract - collect_fees (fee collection logic)
-cargo +nightly fuzz run --fuzz-dir contracts/fees/fuzz collect_fees
+make fuzz-all
 ```
 
-### Run with time limit:
+Run all fuzz targets for one contract:
+
 ```bash
-timeout 3600 cargo +nightly fuzz run --fuzz-dir contracts/markets/fuzz place_bet
+make fuzz-disputes
+make fuzz-fees
+make fuzz-markets
+make fuzz-monitor
+make fuzz-oracles
+make fuzz-predictify-hybrid
+make fuzz-resolution
 ```
 
-## Risk Surface Coverage
+These targets require `cargo-fuzz` and the nightly Rust toolchain. Each run
+uses `-max_total_time=60`.
 
-### place_bet.rs
-- **Tests**: Bet placement with arbitrary stakes, market states, outcome validation
-- **Actions**: place_bet, resolve_market, cancel_market
-- **Errors frozen**: StakeTooSmall, InvalidOutcome, InvalidState, MarketNotFound, Overflow
+## Registered targets
 
-### claim_winnings.rs
-- **Tests**: Payout claims with CEI pattern protection, double-claim detection
-- **Actions**: place_bet, resolve_market, claim_winnings, advance_time
-- **Errors frozen**: InvalidState, MarketNotFound, MarketNotResolved, InvalidOutcome, AlreadyClaimed
+| Contract | Target | Source |
+|----------|--------|--------|
+| disputes | `main` | `contracts/disputes/fuzz/targets/main.rs` |
+| fees | `main` | `contracts/fees/fuzz/targets/main.rs` |
+| fees | `collect_fees` | `contracts/fees/fuzz/targets/collect_fees.rs` |
+| markets | `place_bet` | `contracts/markets/fuzz/targets/place_bet.rs` |
+| markets | `claim_winnings` | `contracts/markets/fuzz/targets/claim_winnings.rs` |
+| monitor | `cap_sequence` | `contracts/monitor/fuzz/targets/cap_sequence.rs` |
+| oracles | `main` | `contracts/oracles/fuzz/targets/main.rs` |
+| predictify-hybrid | `market_lifecycle` | `contracts/predictify-hybrid/fuzz/targets/market_lifecycle.rs` |
+| predictify-hybrid | `betting_payout` | `contracts/predictify-hybrid/fuzz/targets/betting_payout.rs` |
+| predictify-hybrid | `dispute_escalation` | `contracts/predictify-hybrid/fuzz/targets/dispute_escalation.rs` |
+| resolution | `main` | `contracts/resolution/fuzz/targets/main.rs` |
 
-### collect_fees.rs
-- **Tests**: Fee collection with admin enforcement, cooldown periods, collection thresholds
-- **Actions**: initialize, record_fee, collect_fees, advance_time, pause_fees, unpause_fees
-- **Errors frozen**: Unauthorized, AdminNotSet, FeesPaused, BelowCollectionThreshold, WithdrawalCooldownActive, InvalidState
-
-## Architecture
-
-Each fuzz target:
-1. Uses libfuzzer-sys for input generation
-2. Follows fixed-byte-consumption pattern for deterministic action sequencing
-3. Pre-allocates limited resource pools (4 markets, 5 users, etc.)
-4. Validates all errors against frozen error codes
-5. Panics on unexpected errors to catch regression
-6. Implements CEI (checks-effects-interactions) pattern validation where applicable
-
-## Security Highlights
-
-- **place_bet**: Detects overflow on pool accumulation, validates market state transitions
-- **claim_winnings**: Enforces double-claim prevention (CEI pattern), validates payout calculations
-- **collect_fees**: Enforces admin-only operations, cooldown enforcement, threshold validation
-
-## Related Documentation
-
-See `/workspaces/hermes/FUZZ_TARGETS_IMPLEMENTATION.md` for detailed implementation guide.
+`contracts/predictify-hybrid/fuzz/targets/resolve.rs` is a placeholder without
+a `fuzz_target!` entry point and is therefore not registered as a runnable
+target.

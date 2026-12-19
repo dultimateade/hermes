@@ -14,6 +14,29 @@
 | **Learn all the details** | [ERROR_VALIDATION_TEST.md](./ERROR_VALIDATION_TEST.md) | 20 min |
 | **See the big picture** | [ERROR_VALIDATION_README.md](./ERROR_VALIDATION_README.md) | 10 min |
 
+## Contract-specific error catalogs
+
+The workspace contains 15 contracts. Existing catalogs are linked below; stub
+catalogs identify contracts whose public errors still need full documentation.
+
+| Contract | Error catalog | Status |
+|----------|---------------|--------|
+| admin | [admin.md](../errors/admin.md) | Stub |
+| allowlist | [allowlist.md](../errors/allowlist.md) | Stub |
+| analytics | [analytics.md](../errors/analytics.md) | Stub |
+| auction | [auction.md](../errors/auction.md) | Stub |
+| betting | [betting.md](../errors/betting.md) | Stub |
+| disputes | [disputes.md](../errors/disputes.md) | Stub |
+| fees | [fees.md](../errors/fees.md) | Stub |
+| markets | [markets.md](../errors/markets.md) | Catalog |
+| migrate | [migrate.md](../errors/migrate.md) | Stub |
+| monitor | [monitor.md](../errors/monitor.md) | Stub |
+| oracles | [oracles.md](../errors/oracles.md) | Stub |
+| predictify-hybrid | [predictify-hybrid.md](../errors/predictify-hybrid.md) | Catalog |
+| reporting | [reporting.md](../errors/reporting.md) | Stub |
+| resolution | [resolution.md](../errors/resolution.md) | Stub |
+| validators | [validators.md](../errors/validators.md) | Stub |
+
 ---
 
 ## 📚 Document Descriptions

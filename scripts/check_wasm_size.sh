@@ -1,6 +1,10 @@
 #!/bin/bash
 set -e
 
+# Purpose:
+#   Builds WASM artifacts and enforces the configured upload-size budget.
+#   Unlike verify_contract_sync.sh, it does not compare deployed bytecode.
+
 # Strict error handling: exit on any error or undefined variable
 set -u
 
