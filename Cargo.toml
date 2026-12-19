@@ -12,6 +12,7 @@ members = [
   "contracts/disputes/fuzz",
   "contracts/resolution/fuzz",
   "contracts/fees/fuzz",
+  "contracts/validators/fuzz",
 ]
 exclude = []
 
