@@ -63,7 +63,7 @@ entrypoints:
 | `markets` | Stub — only `version` and `get_market` are implemented; no init, no cross-contract wiring |
 | `resolution` | Stub — only `version`; no init |
 | `disputes` | Stub — only `version`; no init |
-| `auction` | Stateless `capabilities`; ready immediately |
+| `auction` | Initialize once with an admin, payment token, duration/extension limits, and auction cap before creating auctions |
 | `analytics` | Stateless `record_event` / `aggregate` / `percentile`; ready immediately |
 
 `betting` is a library/event-surface crate, not a deployable contract, so it is
