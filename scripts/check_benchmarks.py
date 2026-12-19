@@ -8,6 +8,7 @@ markdown/JSON reports.
 
 import argparse
 import json
+import math
 import os
 import subprocess
 import sys
@@ -98,15 +99,66 @@ def run_cargo_bench(contract: str, baseline: str = None, save_baseline: str = No
         sys.exit(res.returncode)
 
 
+def is_finite_nonnegative_number(value) -> bool:
+    return (
+        not isinstance(value, bool)
+        and isinstance(value, (int, float))
+        and value >= 0
+        and (not isinstance(value, float) or math.isfinite(value))
+    )
+
+
 def load_thresholds(thresholds_path: str) -> dict:
     """Load benchmark thresholds from JSON file."""
     path = Path(thresholds_path)
     if not path.exists():
-        print(f"Warning: Thresholds file '{thresholds_path}' not found. Using default thresholds.", file=sys.stderr)
-        return {"thresholds": {}, "default_max_regression_pct": 20.0}
-    
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
+        raise ValueError(f"Thresholds file '{thresholds_path}' does not exist.")
+
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            config = json.load(f)
+    except (OSError, UnicodeError, json.JSONDecodeError) as e:
+        raise ValueError(f"Failed to load thresholds file '{thresholds_path}': {e}") from e
+
+    if not isinstance(config, dict):
+        raise ValueError("Thresholds file must contain a JSON object.")
+    if not isinstance(config.get("contract"), str) or not config["contract"].strip():
+        raise ValueError("Thresholds file must define a non-empty 'contract' string.")
+
+    default_regression = config.get("default_max_regression_pct")
+    if not is_finite_nonnegative_number(default_regression):
+        raise ValueError(
+            "'default_max_regression_pct' must be a finite non-negative number."
+        )
+
+    thresholds = config.get("thresholds")
+    if not isinstance(thresholds, dict) or not thresholds:
+        raise ValueError("'thresholds' must be a non-empty JSON object.")
+
+    for name, threshold in thresholds.items():
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError("Threshold names must be non-empty strings.")
+        if not isinstance(threshold, dict) or not threshold:
+            raise ValueError(f"Threshold '{name}' must be a non-empty JSON object.")
+
+        has_limit = False
+        for field in ("max_time_ns", "max_regression_pct"):
+            if field not in threshold:
+                continue
+            value = threshold[field]
+            if not is_finite_nonnegative_number(value):
+                raise ValueError(
+                    f"Threshold '{name}' field '{field}' must be a finite "
+                    "non-negative number."
+                )
+            has_limit = True
+        if not has_limit:
+            raise ValueError(
+                f"Threshold '{name}' must define 'max_time_ns' or "
+                "'max_regression_pct'."
+            )
+
+    return config
 
 
 def discover_entrypoints(contract: str) -> list:
@@ -461,6 +513,12 @@ def generate_reports(
 def main():
     args = parse_args()
 
+    try:
+        config = load_thresholds(args.thresholds)
+    except ValueError as e:
+        print(f"Error: {e}", file=sys.stderr)
+        sys.exit(2)
+
     if not args.skip_run:
         run_cargo_bench(args.contract, args.baseline, args.save_baseline)
 
@@ -470,7 +528,6 @@ def main():
     if not benchmarks:
         print("Warning: No benchmark results found in target/criterion.", file=sys.stderr)
 
-    config = load_thresholds(args.thresholds)
     evaluations, has_regressions = evaluate_benchmarks(benchmarks, config)
 
     baseline = load_baseline(args.baseline_json)
