@@ -96,7 +96,7 @@ impl ValidatorsContract {
         if env.storage().instance().has(&DataKey::Initialized) {
             return Err(ValidatorError::AlreadyInitialized);
         }
-        if min_stake < 0 || max_stake < 0 || min_stake > max_stake {
+        if min_stake <= 0 || max_stake <= 0 || min_stake > max_stake {
             return Err(ValidatorError::InvalidConfig);
         }
 
@@ -108,6 +108,9 @@ impl ValidatorsContract {
         env.storage()
             .persistent()
             .set(&DataKey::ValidatorCount, &0u32);
+        env.storage()
+            .persistent()
+            .set(&DataKey::TotalStake, &0i128);
         env.storage()
             .persistent()
             .set(&DataKey::ValidatorList, &Vec::<Address>::new(&env));
@@ -161,23 +164,7 @@ impl ValidatorsContract {
         Self::assert_initialized(&env)?;
         Self::assert_not_paused(&env)?;
 
-        let min_stake: i128 = env
-            .storage()
-            .instance()
-            .get(&DataKey::MinStake)
-            .unwrap_or(0);
-        let max_stake: i128 = env
-            .storage()
-            .instance()
-            .get(&DataKey::MaxStake)
-            .unwrap_or(i128::MAX);
-
-        if stake < min_stake {
-            return Err(ValidatorError::StakeTooLow);
-        }
-        if stake > max_stake {
-            return Err(ValidatorError::StakeTooHigh);
-        }
+        Self::validate_stake(&env, stake)?;
         if env
             .storage()
             .persistent()
@@ -194,6 +181,17 @@ impl ValidatorsContract {
         let new_count = count
             .checked_add(1)
             .ok_or(ValidatorError::Overflow)?;
+        let total_stake: i128 = env
+            .storage()
+            .persistent()
+            .get(&DataKey::TotalStake)
+            .unwrap_or(0);
+        let new_total_stake = total_stake
+            .checked_add(stake)
+            .ok_or(ValidatorError::Overflow)?;
+        if total_stake < 0 || new_total_stake < 0 {
+            return Err(ValidatorError::Overflow);
+        }
 
         let info = ValidatorInfo {
             address: validator.clone(),
@@ -218,6 +216,9 @@ impl ValidatorsContract {
         env.storage()
             .persistent()
             .set(&DataKey::ValidatorCount, &new_count);
+        env.storage()
+            .persistent()
+            .set(&DataKey::TotalStake, &new_total_stake);
 
         Ok(())
     }
@@ -265,6 +266,23 @@ impl ValidatorsContract {
             return Err(ValidatorError::ValidatorInActiveRound);
         }
 
+        let info: ValidatorInfo = env
+            .storage()
+            .persistent()
+            .get(&key)
+            .ok_or(ValidatorError::ValidatorNotFound)?;
+        let total_stake: i128 = env
+            .storage()
+            .persistent()
+            .get(&DataKey::TotalStake)
+            .unwrap_or(0);
+        let new_total_stake = total_stake
+            .checked_sub(info.stake)
+            .ok_or(ValidatorError::Overflow)?;
+        if new_total_stake < 0 {
+            return Err(ValidatorError::Overflow);
+        }
+
         env.storage().persistent().remove(&key);
 
         let registered: Vec<Address> = env
@@ -287,9 +305,13 @@ impl ValidatorsContract {
             .persistent()
             .get(&DataKey::ValidatorCount)
             .unwrap_or(1);
+        let new_count = count.checked_sub(1).ok_or(ValidatorError::Overflow)?;
         env.storage()
             .persistent()
-            .set(&DataKey::ValidatorCount, &count.saturating_sub(1));
+            .set(&DataKey::ValidatorCount, &new_count);
+        env.storage()
+            .persistent()
+            .set(&DataKey::TotalStake, &new_total_stake);
 
         Ok(())
     }
@@ -387,23 +409,7 @@ impl ValidatorsContract {
         Self::assert_initialized(&env)?;
         Self::assert_not_paused(&env)?;
 
-        let min_stake: i128 = env
-            .storage()
-            .instance()
-            .get(&DataKey::MinStake)
-            .unwrap_or(0);
-        let max_stake: i128 = env
-            .storage()
-            .instance()
-            .get(&DataKey::MaxStake)
-            .unwrap_or(i128::MAX);
-
-        if new_stake < min_stake {
-            return Err(ValidatorError::StakeTooLow);
-        }
-        if new_stake > max_stake {
-            return Err(ValidatorError::StakeTooHigh);
-        }
+        Self::validate_stake(&env, new_stake)?;
 
         let key = DataKey::Validator(validator);
         let mut info: ValidatorInfo = env
@@ -412,8 +418,26 @@ impl ValidatorsContract {
             .get(&key)
             .ok_or(ValidatorError::ValidatorNotFound)?;
 
+        let total_stake: i128 = env
+            .storage()
+            .persistent()
+            .get(&DataKey::TotalStake)
+            .unwrap_or(0);
+        let without_old_stake = total_stake
+            .checked_sub(info.stake)
+            .ok_or(ValidatorError::Overflow)?;
+        let new_total_stake = without_old_stake
+            .checked_add(new_stake)
+            .ok_or(ValidatorError::Overflow)?;
+        if without_old_stake < 0 || new_total_stake < 0 {
+            return Err(ValidatorError::Overflow);
+        }
+
         info.stake = new_stake;
         env.storage().persistent().set(&key, &info);
+        env.storage()
+            .persistent()
+            .set(&DataKey::TotalStake, &new_total_stake);
 
         Ok(())
     }
@@ -559,7 +583,7 @@ impl ValidatorsContract {
         Self::assert_initialized(&env)?;
         Self::assert_is_admin(&env, &admin)?;
 
-        if min_stake < 0 || max_stake < 0 || min_stake > max_stake {
+        if min_stake <= 0 || max_stake <= 0 || min_stake > max_stake {
             return Err(ValidatorError::InvalidConfig);
         }
 
@@ -771,6 +795,41 @@ impl ValidatorsContract {
             .unwrap_or(0)
     }
 
+    /// Return the aggregate stake held by currently registered validators.
+    pub fn total_stake(env: Env) -> i128 {
+        env.storage()
+            .persistent()
+            .get(&DataKey::TotalStake)
+            .unwrap_or(0)
+    }
+
+    /// Calculate a quorum in validator count from a basis-point threshold.
+    ///
+    /// The result is rounded up so that a threshold is not satisfied unless
+    /// enough validators meet or exceed it. Intermediate arithmetic uses
+    /// `u64` and rejects invalid thresholds before calculation.
+    pub fn calculate_quorum(
+        env: Env,
+        quorum_bps: u32,
+    ) -> Result<u32, ValidatorError> {
+        if quorum_bps == 0 || quorum_bps > 10_000 {
+            return Err(ValidatorError::InvalidConfig);
+        }
+
+        let validator_count = Self::validator_count(env);
+        let numerator = (validator_count as u64)
+            .checked_mul(quorum_bps as u64)
+            .ok_or(ValidatorError::Overflow)?;
+        let required = numerator
+            .checked_add(9_999)
+            .ok_or(ValidatorError::Overflow)?
+            / 10_000;
+        if required > u32::MAX as u64 {
+            return Err(ValidatorError::Overflow);
+        }
+        Ok(required as u32)
+    }
+
     /// Return a page of registered validator addresses in registration order.
     ///
     /// `start` is a zero-based offset and `limit` is the maximum number of
@@ -872,6 +931,28 @@ impl ValidatorsContract {
             return Err(ValidatorError::ValidatorsPaused);
         }
         Ok(())
+    }
+
+    /// Validate stake against the configured inclusive bounds.
+    fn validate_stake(env: &Env, stake: i128) -> Result<(), ValidatorError> {
+        let min_stake: i128 = env
+            .storage()
+            .instance()
+            .get(&DataKey::MinStake)
+            .ok_or(ValidatorError::NotInitialized)?;
+        let max_stake: i128 = env
+            .storage()
+            .instance()
+            .get(&DataKey::MaxStake)
+            .ok_or(ValidatorError::NotInitialized)?;
+
+        if stake < min_stake {
+            Err(ValidatorError::StakeTooLow)
+        } else if stake > max_stake {
+            Err(ValidatorError::StakeTooHigh)
+        } else {
+            Ok(())
+        }
     }
 
     /// Assert `caller` matches the stored admin.

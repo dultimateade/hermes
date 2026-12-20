@@ -19,6 +19,8 @@ pub enum DataKey {
     Validator(soroban_sdk::Address),
     /// Total number of currently registered validators.
     ValidatorCount,
+    /// Aggregate stake currently held by registered validators.
+    TotalStake,
     /// Global minimum stake threshold (in stroops).
     MinStake,
     /// Global maximum stake cap per validator (in stroops).
