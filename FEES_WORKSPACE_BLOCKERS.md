@@ -1,9 +1,13 @@
-# Fees Fuzz Target Blockers
+# Fees Fuzz Target
 
-The requested cargo-fuzz target for fees cannot be added from the repository state represented by this checkout:
+The standalone fees contract and cargo-fuzz package are present:
 
-- There is no `contracts/fees` directory or fees crate in the workspace layout.
-- The workspace does not include a `contracts/fees/fuzz` member.
-- No fees contract source or entrypoint signatures are available to the fuzz target.
+- Contract crate: `contracts/fees`
+- Fuzz package: `contracts/fees/fuzz`
+- Fuzz target: `contracts/fees/fuzz/targets/fees.rs`
 
-Adding `contracts/fees/fuzz/targets/main.rs` would require inventing a crate and entrypoint API, which would violate the repository path and signature constraints. Once the fees crate and its public entrypoints are present, add the fuzz target and register its fuzz package in the workspace.
+Run the target from the workspace with a nightly cargo-fuzz installation:
+
+```sh
+cargo +nightly fuzz run --fuzz-dir contracts/fees/fuzz fees
+```
