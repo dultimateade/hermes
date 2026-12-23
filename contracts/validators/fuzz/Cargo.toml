@@ -15,3 +15,7 @@ validators = { path = ".." }
 [[bin]]
 name = "registration_rotation"
 path = "targets/registration_rotation.rs"
+
+[[bin]]
+name = "main"
+path = "targets/main.rs"
