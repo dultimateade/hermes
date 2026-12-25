@@ -1,6 +1,6 @@
 //! Cargo-fuzz target for the disputes subsystem (issue #944).
 //!
-//! Exercises the full dispute lifecycle via the `predictify-hybrid` contract:
+//! Exercises the full dispute lifecycle via the `hermes` contract:
 //!
 //! | Action         | Entry point                              |
 //! |----------------|------------------------------------------|
@@ -47,8 +47,8 @@
 //! ## Testing without a fuzzer (standard cargo test)
 //!
 //! The target compiles and exercises the contract logic under the standard test
-//! harness when built with `cargo test -p predictify-hybrid` because it depends
-//! only on `predictify-hybrid` with `testutils`.
+//! harness when built with `cargo test -p hermes` because it depends
+//! only on `hermes` with `testutils`.
 
 #![no_main]
 
@@ -57,7 +57,7 @@ use soroban_sdk::{
     testutils::{Address as _, Ledger, LedgerInfo},
     Address, Env, String as SorobanString, Symbol, Vec as SorobanVec,
 };
-use predictify_hybrid::{
+use hermes::{
     disputes::DisputeManager,
     storage::{AdminStorage, DataKey, MarketStateManager, TokenStorage},
     types::{Market, MarketState, OracleConfig, OracleProvider},
@@ -95,8 +95,8 @@ const NUM_ACTIONS: u8 = 6;
 /// Initialise the contract and return (admin, contract_id, token_id).
 fn setup_contract(env: &Env) -> (Address, Address) {
     let admin = Address::generate(env);
-    let contract_id = env.register(predictify_hybrid::PredictifyHybrid, ());
-    let client = predictify_hybrid::PredictifyHybridClient::new(env, &contract_id);
+    let contract_id = env.register(hermes::Hermes, ());
+    let client = hermes::HermesClient::new(env, &contract_id);
 
     // Ignore error: the contract may already be initialised in a persistent env.
     let _ = client.try_initialize(&admin, &Some(200i128), &None);
@@ -191,7 +191,7 @@ fn create_disputable_market(
         bet_deadline: 0,
         dispute_window_seconds: dispute_window_secs,
         winnings_swept: false,
-        timelock_config: predictify_hybrid::timelock::MarketTimelockConfig::default(),
+        timelock_config: hermes::timelock::MarketTimelockConfig::default(),
         dispute_stake_floor: None,
         max_participants: None,
         min_bet_amount: None,

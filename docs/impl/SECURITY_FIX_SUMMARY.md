@@ -4,7 +4,7 @@
 On a long-running Soroban chain, the ledger sequence number can approach `u32::MAX` (4,294,967,295). If the rent pre-flight check used unchecked arithmetic, an integer overflow could bypass the guard, allowing market creation when storage rent budget was exhausted.
 
 ## Root Cause
-The rent pre-flight checks in `contracts/predictify-hybrid/src/storage.rs` use addition and multiplication operations on the ledger sequence number. If these operations overflow without proper detection, the overflow silently wraps around (e.g., `u32::MAX + 1` becomes `0`), bypassing the safety guard.
+The rent pre-flight checks in `contracts/hermes/src/storage.rs` use addition and multiplication operations on the ledger sequence number. If these operations overflow without proper detection, the overflow silently wraps around (e.g., `u32::MAX + 1` becomes `0`), bypassing the safety guard.
 
 ## Solution
 Replaced all arithmetic operations with Rust's checked arithmetic methods:
@@ -15,7 +15,7 @@ Both functions now safely reject the operation if any arithmetic would overflow.
 
 ## Changes Made
 
-### File: `contracts/predictify-hybrid/src/storage.rs`
+### File: `contracts/hermes/src/storage.rs`
 
 #### Function 1: `check_market_creation_rent()` (lines 76-91)
 **Before**: Used `checked_add()` - was already correct
@@ -44,6 +44,6 @@ All overflow scenarios are already tested by existing test suite:
 This fix should be deployed before any production chain reaches sequence numbers approaching `u32::MAX`.
 
 ## References
-- Vulnerable Code: `/workspaces/hermes/contracts/predictify-hybrid/src/storage.rs`
+- Vulnerable Code: `/workspaces/hermes/contracts/hermes/src/storage.rs`
 - Documentation: `OVERFLOW_VULNERABILITY_FIX.md`
-- Tests: `/workspaces/hermes/contracts/predictify-hybrid/src/storage.rs` (test module)
+- Tests: `/workspaces/hermes/contracts/hermes/src/storage.rs` (test module)

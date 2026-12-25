@@ -2,7 +2,7 @@
 
 Hermes is a Soroban smart-contract platform for creating and operating
 prediction markets on Stellar. It includes a modular contract suite and a
-single-contract `predictify-hybrid` implementation.
+single-contract `hermes` implementation.
 
 ## Prediction market model
 
@@ -51,7 +51,7 @@ parameters and CLI examples.
 Other contracts provide supporting functionality: **allowlist**, **fees**,
 **validators**, **monitor**, **reporting**, **disputes**, **analytics**, and
 **auction**. The `betting` crate is a library/event surface rather than a
-standalone deployable contract. `predictify-hybrid` packages market, betting,
+standalone deployable contract. `hermes` packages market, betting,
 resolution, and related functionality into a single contract.
 
 ## Build
@@ -107,7 +107,7 @@ Contract-specific documentation and error references:
 | `migrate` | [Error reference](docs/errors/migrate.md) |
 | `monitor` | [Error reference](docs/errors/monitor.md) |
 | `oracles` | [Error reference](docs/errors/oracles.md) |
-| `predictify-hybrid` | [Error reference](docs/errors/predictify-hybrid.md) |
+| `hermes` | [Error reference](docs/errors/hermes.md) |
 | `reporting` | [Error reference](docs/errors/reporting.md) |
 | `resolution` | [Error reference](docs/errors/resolution.md) |
 | `validators` | [Error reference](docs/errors/validators.md) |

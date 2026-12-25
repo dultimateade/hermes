@@ -178,20 +178,20 @@ A three-layer delegation system:
 let cold_storage = Address::from_string("G...");
 let hot_wallet = Address::from_string("G...");
 
-PredictifyHybrid::delegate_votes(env, cold_storage.clone(), hot_wallet.clone())?;
+Hermes::delegate_votes(env, cold_storage.clone(), hot_wallet.clone())?;
 
 // Verify delegation
-let active = PredictifyHybrid::get_active_delegate(env, cold_storage.clone());
+let active = Hermes::get_active_delegate(env, cold_storage.clone());
 assert_eq!(active, Some(hot_wallet.clone()));
 
 // Hot wallet votes on behalf of cold storage
 // (voting system will attribute vote to cold_storage)
 
 // Later: Emergency revocation from cold storage
-PredictifyHybrid::unset_delegate(env, cold_storage, hot_wallet)?;
+Hermes::unset_delegate(env, cold_storage, hot_wallet)?;
 
 // Or: Hot wallet self-disables
-PredictifyHybrid::revoke_delegation(env, cold_storage, hot_wallet)?;
+Hermes::revoke_delegation(env, cold_storage, hot_wallet)?;
 ```
 
 ## Performance Characteristics
@@ -209,7 +209,7 @@ PredictifyHybrid::revoke_delegation(env, cold_storage, hot_wallet)?;
 
 1. **Longer Cycles Not Prevented**: A→B→C→A cycles not blocked for gas efficiency
    - Mitigation: Documented limitation; governance policy prevents
-   
+
 2. **No Time-Based Expiry**: Delegations don't auto-expire
    - Mitigation: Delegator can revoke anytime; hot wallet can self-revoke
 

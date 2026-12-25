@@ -68,14 +68,14 @@ Updated the history append logic to enforce the buffer limit:
 ```rust
 fn append_history_entry(env: &Env, market_id: &Symbol, record: &MarketRecovery) {
     let mut history = Self::load_history_direct(env, market_id);
-    
+
     // Enforce buffer size limit: if at max capacity, archive and remove oldest entry
     if history.len() >= MAX_RECOVERY_HISTORY_ENTRIES {
         let oldest = history.remove(0);
         // Emit archival event so external systems can capture the dropped record
         EventEmitter::emit_recovery_history_archived(env, market_id, &oldest);
     }
-    
+
     history.push_back(RecoveryHistoryEntry {
         record: record.clone(),
         recorded_at: env.ledger().timestamp(),
@@ -147,7 +147,7 @@ Comprehensive test coverage added to verify:
 
 ## Configuration
 
-To adjust the buffer size, modify the constant in `/workspaces/hermes/contracts/predictify-hybrid/src/recovery.rs`:
+To adjust the buffer size, modify the constant in `/workspaces/hermes/contracts/hermes/src/recovery.rs`:
 
 ```rust
 const MAX_RECOVERY_HISTORY_ENTRIES: u32 = 10;  // Change this value

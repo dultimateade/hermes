@@ -2,7 +2,7 @@
 
 ## Summary
 
-The monolithic `contracts/predictify-hybrid/src/markets.rs` file (4,395 lines) has been split into focused, logical modules to improve maintainability and reduce complexity without changing public APIs or behavior.
+The monolithic `contracts/hermes/src/markets.rs` file (4,395 lines) has been split into focused, logical modules to improve maintainability and reduce complexity without changing public APIs or behavior.
 
 ## Refactoring Details
 
@@ -54,8 +54,8 @@ All public types and constants remain accessible through the `markets` module vi
 ```rust
 // lifecycle exports
 pub use lifecycle::{
-    MarketCreator, OutcomeCapManager, MarketStateManager, MarketStateLogic, 
-    MarketPauseManager, DEFAULT_MAX_OUTCOMES_PER_MARKET, MIN_OUTCOMES_PER_MARKET, 
+    MarketCreator, OutcomeCapManager, MarketStateManager, MarketStateLogic,
+    MarketPauseManager, DEFAULT_MAX_OUTCOMES_PER_MARKET, MIN_OUTCOMES_PER_MARKET,
     MAX_OUTCOMES_PER_MARKET_CEILING, MAX_QUESTION_LENGTH,
 };
 
@@ -74,7 +74,7 @@ pub use validation::{MarketValidator, MarketReadCache, MarketTestHelpers};
 - **lifecycle.rs** imports from validation and pricing:
   - `use super::validation::{MarketValidator, MarketReadCache};`
   - `use super::pricing::MarketUtils;`
-  
+
 This allows lifecycle module to use validation and utilities without circular dependencies.
 
 ### Breaking Changes

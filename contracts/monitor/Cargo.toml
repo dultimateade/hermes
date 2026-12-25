@@ -3,7 +3,7 @@ name = "monitor"
 version = "0.1.0"
 edition = "2021"
 publish = false
-description = "Per-account state-cap monitor contract for Predictify"
+description = "Per-account state-cap monitor contract for Hermes"
 
 [lib]
 crate-type = ["lib", "cdylib"]

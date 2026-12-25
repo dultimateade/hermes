@@ -237,7 +237,7 @@ checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
 name = "betting"
 version = "0.0.0"
 dependencies = [
- "predictify-hybrid",
+ "hermes",
  "proptest",
  "soroban-sdk",
 ]
@@ -720,7 +720,7 @@ dependencies = [
 name = "disputes"
 version = "0.0.0"
 dependencies = [
- "predictify-hybrid",
+ "hermes",
  "soroban-sdk",
 ]
 
@@ -730,7 +730,7 @@ version = "0.0.0"
 dependencies = [
  "arbitrary",
  "libfuzzer-sys",
- "predictify-hybrid",
+ "hermes",
  "soroban-sdk",
 ]
 
@@ -1451,7 +1451,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "predictify-hybrid"
+name = "hermes"
 version = "0.0.0"
 dependencies = [
  "ethnum",
@@ -1461,12 +1461,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "predictify-hybrid-fuzz"
+name = "hermes-fuzz"
 version = "0.1.0"
 dependencies = [
  "arbitrary",
  "libfuzzer-sys",
- "predictify-hybrid",
+ "hermes",
  "soroban-sdk",
 ]
 
@@ -1703,7 +1703,7 @@ version = "0.0.0"
 dependencies = [
  "arbitrary",
  "libfuzzer-sys",
- "predictify-hybrid",
+ "hermes",
  "soroban-sdk",
 ]
 

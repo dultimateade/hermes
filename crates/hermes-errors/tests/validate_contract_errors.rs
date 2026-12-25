@@ -21,8 +21,8 @@ use std::path::{Path, PathBuf};
 ///
 /// Each entry is `(contract_name, relative_path_from_contracts_dir)`.
 const EXTRA_ERROR_FILES: &[(&str, &str)] = &[(
-    "predictify-hybrid",
-    "predictify-hybrid/src/err.rs",
+    "hermes",
+    "hermes/src/err.rs",
 )];
 
 /// Represents a single error variant extracted from contract code.
@@ -146,7 +146,7 @@ fn scan_contract_errors() -> Result<Vec<ExtractedError>, String> {
     }
 
     // Scan additional error files that live outside the default layout
-    // (e.g. predictify-hybrid uses `src/err.rs`).
+    // (e.g. hermes uses `src/err.rs`).
     for (contract_name, rel_path) in EXTRA_ERROR_FILES {
         let errors_file = contracts_dir.join(rel_path);
         if !errors_file.exists() {

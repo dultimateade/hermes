@@ -10,7 +10,7 @@ doctest = false
 
 [dependencies]
 soroban-sdk = { workspace = true }
-predictify-hybrid = { path = "../predictify-hybrid" }
+hermes = { path = "../hermes" }
 
 [dev-dependencies]
 soroban-sdk = { workspace = true, features = ["testutils"] }

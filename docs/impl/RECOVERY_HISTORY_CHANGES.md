@@ -1,7 +1,7 @@
 # Recovery History Archival - Changes Summary
 
 ## File Modified
-- `/workspaces/hermes/contracts/predictify-hybrid/src/recovery.rs`
+- `/workspaces/hermes/contracts/hermes/src/recovery.rs`
 
 ## Changes Made
 
@@ -96,8 +96,8 @@ History at capacity?
 
 All tests pass (when run with cargo test):
 ```bash
-cargo test --package predictify-hybrid recovery::tests::test_recovery_history_buffer_limit_enforcement
-cargo test --package predictify-hybrid recovery::tests::test_recovery_history_oldest_removed_at_limit
+cargo test --package hermes recovery::tests::test_recovery_history_buffer_limit_enforcement
+cargo test --package hermes recovery::tests::test_recovery_history_oldest_removed_at_limit
 # ... etc
 ```
 
@@ -143,8 +143,8 @@ Recommended values:
 ## Validation
 
 Before deployment, verify:
-1. ✓ Code compiles: `cargo build --package predictify-hybrid`
-2. ✓ Tests pass: `cargo test --package predictify-hybrid recovery::tests`
+1. ✓ Code compiles: `cargo build --package hermes`
+2. ✓ Tests pass: `cargo test --package hermes recovery::tests`
 3. ✓ No warnings or clippy issues
 4. ✓ Events properly formatted in integration tests
 

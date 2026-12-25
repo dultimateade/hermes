@@ -38,8 +38,8 @@
 //! | 4 | `resolve_market`           | caller   | `Result<(), E>`  |
 //! | 5 | `resolve_dispute`          | admin    | `Result<DR, E>`  |
 
-use predictify_hybrid::{PredictifyHybrid, PredictifyHybridClient};
-use predictify_hybrid::types::{OracleConfig, OracleProvider};
+use hermes::{Hermes, HermesClient};
+use hermes::types::{OracleConfig, OracleProvider};
 use soroban_sdk::{
     testutils::{Address as _, Ledger},
     Address, Env, String, Symbol, Vec,
@@ -145,7 +145,7 @@ fn assert_budget(label: &str, cpu: u64, mem: u64, threshold: &Threshold) {
 // Shared fixture
 // ---------------------------------------------------------------------------
 
-/// Minimal per-test fixture: initialized PredictifyHybrid, mock_all_auths.
+/// Minimal per-test fixture: initialized Hermes, mock_all_auths.
 ///
 /// All fixture costs are excluded from the measured delta — the budget is
 /// reset after `new()` returns.
@@ -160,18 +160,18 @@ impl Fixture {
         let env = Env::default();
         env.mock_all_auths();
 
-        let contract_id = env.register(PredictifyHybrid, ());
+        let contract_id = env.register(Hermes, ());
         let admin = Address::generate(&env);
 
         // Initialize the contract (stored admin, fee config, circuit-breaker, etc.)
-        PredictifyHybridClient::new(&env, &contract_id)
+        HermesClient::new(&env, &contract_id)
             .initialize(&admin, &Some(200i128), &None);
 
         Self { env, contract_id, admin }
     }
 
-    fn client(&self) -> PredictifyHybridClient<'_> {
-        PredictifyHybridClient::new(&self.env, &self.contract_id)
+    fn client(&self) -> HermesClient<'_> {
+        HermesClient::new(&self.env, &self.contract_id)
     }
 
     /// Build a minimal valid `OracleConfig` pointing at the all-zero G-address.

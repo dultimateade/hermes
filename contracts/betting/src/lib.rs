@@ -1,7 +1,7 @@
 //! # Betting crate
 //!
 //! The `betting` crate is a thin, indexing-focused wrapper around the
-//! betting subsystems of [`predictify_hybrid`].  Its purpose is to expose a
+//! betting subsystems of [`hermes`].  Its purpose is to expose a
 //! **stable, structured, off-chain-indexer-friendly event surface** for
 //! the bet lifecycle:
 //!

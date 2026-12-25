@@ -3,7 +3,7 @@
 ## Implementation Status: ✅ COMPLETE
 
 ### Date: 2024
-### Issue: `[predictify-hybrid] Replace market analytics placeholder fee values with stored fee data`
+### Issue: `[hermes] Replace market analytics placeholder fee values with stored fee data`
 ### Status: **READY FOR DEPLOYMENT**
 
 ---
@@ -149,7 +149,7 @@ Result: ASSERTION PASSES
 
 ### Formatting
 ```bash
-cargo fmt --check contracts/predictify-hybrid/
+cargo fmt --check contracts/hermes/
 # Expected: No formatting issues
 ```
 

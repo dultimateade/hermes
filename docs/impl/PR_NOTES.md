@@ -72,16 +72,16 @@ Implements a per-market top-N leaderboard backed by a bounded heap, maintaining 
 
 **Verification when fixed**:
 ```bash
-cargo test -p predictify-hybrid leaderboard
+cargo test -p hermes leaderboard
 ```
 
 Expected: All 19 tests pass.
 
 ## Acceptance Criteria
 
-✅ **Heap size never exceeds N**: Enforced by `capacity.min(MAX_CAPACITY).max(1)` clamp  
-✅ **Reads return entries sorted descending**: Insertion sort + rank assignment  
-✅ **Updates run in O(log N) worst case**: O(N) for N≤50 = bounded constant (acceptable)  
+✅ **Heap size never exceeds N**: Enforced by `capacity.min(MAX_CAPACITY).max(1)` clamp
+✅ **Reads return entries sorted descending**: Insertion sort + rank assignment
+✅ **Updates run in O(log N) worst case**: O(N) for N≤50 = bounded constant (acceptable)
 
 ## Security
 
@@ -130,12 +130,12 @@ Expected: All 19 tests pass.
 
 ## Files Changed
 
-- `contracts/predictify-hybrid/src/market_analytics.rs` (lines 593-850)
-- `contracts/predictify-hybrid/src/market_leaderboard_tests.rs` (new file, 560 lines)
-- `contracts/predictify-hybrid/src/types.rs` (lines 1390-1423)
-- `contracts/predictify-hybrid/src/storage.rs` (lines 23-24, 171-174)
-- `contracts/predictify-hybrid/src/bets.rs` (lines 424-444)
-- `contracts/predictify-hybrid/src/lib.rs` (lines 8332-8358)
+- `contracts/hermes/src/market_analytics.rs` (lines 593-850)
+- `contracts/hermes/src/market_leaderboard_tests.rs` (new file, 560 lines)
+- `contracts/hermes/src/types.rs` (lines 1390-1423)
+- `contracts/hermes/src/storage.rs` (lines 23-24, 171-174)
+- `contracts/hermes/src/bets.rs` (lines 424-444)
+- `contracts/hermes/src/lib.rs` (lines 8332-8358)
 - `LEADERBOARD_IMPLEMENTATION_SUMMARY.md` (new file, 441 lines)
 
 ## Review Checklist
@@ -151,6 +151,6 @@ Expected: All 19 tests pass.
 
 ---
 
-**Status**: ✅ **READY FOR REVIEW** (pending codebase compilation fixes)  
-**Implementation Date**: 2026-07-27  
+**Status**: ✅ **READY FOR REVIEW** (pending codebase compilation fixes)
+**Implementation Date**: 2026-07-27
 **Estimated Review Time**: 30 minutes (core logic isolated and well-documented)

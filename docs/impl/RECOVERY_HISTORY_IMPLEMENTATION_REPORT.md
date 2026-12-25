@@ -11,7 +11,7 @@
 ## Implementation Details
 
 ### File Modified
-- **Location:** `/workspaces/hermes/contracts/predictify-hybrid/src/recovery.rs`
+- **Location:** `/workspaces/hermes/contracts/hermes/src/recovery.rs`
 - **Lines Changed:** ~50 lines added/modified
 - **Tests Added:** 6 comprehensive test cases
 
@@ -183,18 +183,18 @@ History length check
 
 ### 1. Compile
 ```bash
-cargo build --package predictify-hybrid
+cargo build --package hermes
 ```
 Verify no errors or warnings.
 
 ### 2. Test
 ```bash
-cargo test --package predictify-hybrid recovery::tests::test_recovery_history_buffer_limit_enforcement
-cargo test --package predictify-hybrid recovery::tests::test_recovery_history_oldest_removed_at_limit
-cargo test --package predictify-hybrid recovery::tests::test_recovery_history_max_entries_constant
-cargo test --package predictify-hybrid recovery::tests::test_recovery_history_archival_event_emission
-cargo test --package predictify-hybrid recovery::tests::test_recovery_history_no_loss_until_limit
-cargo test --package predictify-hybrid recovery::tests::test_recovery_history_continuous_archival
+cargo test --package hermes recovery::tests::test_recovery_history_buffer_limit_enforcement
+cargo test --package hermes recovery::tests::test_recovery_history_oldest_removed_at_limit
+cargo test --package hermes recovery::tests::test_recovery_history_max_entries_constant
+cargo test --package hermes recovery::tests::test_recovery_history_archival_event_emission
+cargo test --package hermes recovery::tests::test_recovery_history_no_loss_until_limit
+cargo test --package hermes recovery::tests::test_recovery_history_continuous_archival
 ```
 All tests should pass.
 
@@ -264,11 +264,11 @@ env.events().subscribe(
 
 ## Summary
 
-✅ **Issue:** Silent data loss on 11th recovery record  
-✅ **Solution:** Buffer limit + event emission system  
-✅ **Implementation:** 50 lines of code + 6 tests  
-✅ **Compatibility:** Full backward compatibility  
-✅ **Status:** Ready for deployment  
+✅ **Issue:** Silent data loss on 11th recovery record
+✅ **Solution:** Buffer limit + event emission system
+✅ **Implementation:** 50 lines of code + 6 tests
+✅ **Compatibility:** Full backward compatibility
+✅ **Status:** Ready for deployment
 
 ### Next Steps
 1. Review implementation against requirements

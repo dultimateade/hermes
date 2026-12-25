@@ -1,6 +1,6 @@
 #![no_std]
 
-//! Predictify oracle registry contract.
+//! Hermes oracle registry contract.
 //!
 //! # Entrypoints
 //!

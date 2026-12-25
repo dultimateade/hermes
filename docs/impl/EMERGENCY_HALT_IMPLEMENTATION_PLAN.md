@@ -4,9 +4,9 @@
 
 Implement a platform-wide emergency halt mechanism that enables atomic freezing of all platform activity (markets, betting, disputes, fees) in a single transaction. This is a critical security control for incident response.
 
-**Timeline**: 3-4 weeks (phased approach)  
-**Complexity**: High (multi-contract coordination)  
-**Risk Level**: Medium (well-isolated feature)  
+**Timeline**: 3-4 weeks (phased approach)
+**Complexity**: High (multi-contract coordination)
+**Risk Level**: Medium (well-isolated feature)
 **Priority**: Critical (security infrastructure)
 
 ---
@@ -129,11 +129,11 @@ Functional:
 ### Scope: Add pause support to all state-changing contracts
 
 **Affected Contracts:**
-1. Markets (predictify-hybrid)
+1. Markets (hermes)
 2. Fees
 3. Reporting
 4. Validators
-5. Disputes (predictify-hybrid)
+5. Disputes (hermes)
 
 **Pattern for Each Contract:**
 
@@ -286,7 +286,7 @@ pub fn emergency_halt(
     reason: String,
 ) -> Result<HaltConfig, HaltError> {
     admin.require_auth();
-    
+
     // Call each subsystem
     let pause_results = vec![
         pause_markets(&env, &admin),
@@ -295,12 +295,12 @@ pub fn emergency_halt(
         pause_validators(&env, &admin),
         pause_disputes(&env, &admin),
     ];
-    
+
     // All must succeed
     for result in pause_results {
         result?;  // Rolls back on first error
     }
-    
+
     // Record successful halt
     // ...
 }
@@ -403,7 +403,7 @@ Modify EHC `resume_all_subsystems()` to:
 **Mitigation**: All halt/resume operations are atomic at EHC level. Transaction rollback ensures all-or-nothing.
 
 ### Risk 2: Subsystem Calls Fail
-**Mitigation**: 
+**Mitigation**:
 - Health check before/after to verify actual state
 - Detailed error messages identify which subsystem failed
 - Admin retry logic with clear failure diagnosis

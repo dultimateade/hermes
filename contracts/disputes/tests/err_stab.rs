@@ -11,11 +11,11 @@
 
 use std::collections::BTreeSet;
 
-use predictify_hybrid::Error;
+use hermes::Error;
 
 /// Frozen numeric codes for every dispute-related client-facing error.
 ///
-/// The authoritative definitions are in `predictify_hybrid::Error`. Keep this
+/// The authoritative definitions are in `hermes::Error`. Keep this
 /// snapshot synchronized only through an intentional API change review.
 const DISPUTE_ERROR_SNAPSHOT: &[(Error, u32)] = &[
     (Error::AlreadyDisputed, 404),

@@ -1,6 +1,6 @@
 # Admin Contract
 
-Admin contract with per-entrypoint gas regression testing for the Predictify platform.
+Admin contract with per-entrypoint gas regression testing for the Hermes platform.
 
 ## Overview
 

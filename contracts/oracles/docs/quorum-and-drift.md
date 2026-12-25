@@ -3,7 +3,7 @@
 The `oracles` contract is a registry and query proxy: its `get_price` and
 `get_price_data` entrypoints query one registered oracle at a time. It does not
 calculate quorum or compare prices. Those rules are applied by
-`predictify-hybrid`'s `OracleResolutionManager::resolve_with_median`.
+`hermes`'s `OracleResolutionManager::resolve_with_median`.
 
 ## Source quorum
 
@@ -68,7 +68,7 @@ python3 -c 'prices=[100,101,105]; m=sorted(prices)[1]; drift=(abs(105-m)*10_000)
 To run the relevant contract tests from the workspace root:
 
 ```sh
-cargo test -p predictify-hybrid --lib resolve_with_median_bumps_market_ttl
+cargo test -p hermes --lib resolve_with_median_bumps_market_ttl
 ```
 
 The test command exercises the median resolver entrypoint's existing test;

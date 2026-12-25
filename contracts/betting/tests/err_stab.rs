@@ -19,12 +19,12 @@
 //!
 //! Once a discriminant appears in this file it is **frozen forever**.  To add a
 //! new error variant, assign it an explicit, previously-unused `u32` discriminant
-//! in [`predictify_hybrid::Error`] and add a corresponding `assert_eq!` here.
+//! in [`hermes::Error`] and add a corresponding `assert_eq!` here.
 //! Never reuse a retired discriminant.
 //!
-//! See [`predictify_hybrid::Error`] for the authoritative enum definition.
+//! See [`hermes::Error`] for the authoritative enum definition.
 
-use predictify_hybrid::Error;
+use hermes::Error;
 
 // ============================================================
 // §1  User-Operation / Betting Errors  (100 – 113)

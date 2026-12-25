@@ -12,12 +12,12 @@ Welcome! This document provides a comprehensive index and navigation guide for t
 ### For Developers & Integrators
 - **Understand architecture?** → Read `DELEGATION_IMPLEMENTATION_SUMMARY.md`
 - **Integrate with voting?** → Read `docs/voting_delegation_integration.md`
-- **Want the details?** → Review source code in `contracts/predictify-hybrid/src/delegation.rs`
+- **Want the details?** → Review source code in `contracts/hermes/src/delegation.rs`
 
 ### For Auditors & Reviewers
 - **Code overview?** → Start with `DELEGATION_ARTIFACTS.md`
-- **Test coverage?** → See tests in `contracts/predictify-hybrid/tests/delegation_*.rs`
-- **Error stability?** → Check `contracts/predictify-hybrid/tests/err_stability.rs`
+- **Test coverage?** → See tests in `contracts/hermes/tests/delegation_*.rs`
+- **Error stability?** → Check `contracts/hermes/tests/err_stability.rs`
 
 ## 📚 Documentation Files
 
@@ -87,7 +87,7 @@ Welcome! This document provides a comprehensive index and navigation guide for t
 ### Core Implementation
 
 ```
-contracts/predictify-hybrid/src/
+contracts/hermes/src/
 ├── delegation.rs (654 lines)
 │   ├── Data structures: Delegation, DelegationConfig, Revocation
 │   ├── DataKey enum for storage
@@ -110,7 +110,7 @@ contracts/predictify-hybrid/src/
 ### Tests
 
 ```
-contracts/predictify-hybrid/tests/
+contracts/hermes/tests/
 ├── delegation_auth_tests.rs (520 lines, 15 tests)
 │   ├── delegate_votes auth tests
 │   ├── unset_delegate auth tests
@@ -232,7 +232,7 @@ contracts/predictify-hybrid/tests/
 ### For Implementation
 
 1. Start here: `DELEGATION_IMPLEMENTATION_SUMMARY.md`
-2. Review code: `contracts/predictify-hybrid/src/delegation.rs`
+2. Review code: `contracts/hermes/src/delegation.rs`
 3. Understand voting: `docs/voting_delegation_integration.md`
 4. Run tests: `cargo test delegation`
 5. Deploy to testnet
@@ -240,9 +240,9 @@ contracts/predictify-hybrid/tests/
 ### For Auditing
 
 1. Start here: `DELEGATION_ARTIFACTS.md`
-2. Review tests: `contracts/predictify-hybrid/tests/delegation_*.rs`
-3. Code review: `contracts/predictify-hybrid/src/delegation.rs`
-4. Check errors: `contracts/predictify-hybrid/tests/err_stability.rs`
+2. Review tests: `contracts/hermes/tests/delegation_*.rs`
+3. Code review: `contracts/hermes/src/delegation.rs`
+4. Check errors: `contracts/hermes/tests/err_stability.rs`
 5. Sign off on deployment
 
 ## 🔗 Cross-References

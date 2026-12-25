@@ -125,5 +125,5 @@ Retrying without a state change will always fail.
 
 ---
 
-> See also: [`predictify-hybrid.md`](./predictify-hybrid.md) for the
+> See also: [`hermes.md`](./hermes.md) for the
 > `MarketClosed = 102` error in the hybrid contract.

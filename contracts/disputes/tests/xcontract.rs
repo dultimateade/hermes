@@ -26,7 +26,7 @@
 //! | `xct_resolve_dispute_contract_no_balance` | `resolve_dispute` refund fails when contract has no tokens |
 //! | `xct_process_dispute_happy_path` | HAPPY PATH: dispute with sufficient balance succeeds |
 
-use predictify_hybrid::{
+use hermes::{
     disputes::DisputeManager,
     storage::{AdminStorage, MarketStateManager, TokenStorage},
     types::{Market, MarketState, OracleConfig, OracleProvider},
@@ -55,8 +55,8 @@ fn setup() -> (Env, Address, Address, Address) {
     env.mock_all_auths();
 
     let admin = Address::generate(&env);
-    let contract_id = env.register(predictify_hybrid::PredictifyHybrid, ());
-    let client = predictify_hybrid::PredictifyHybridClient::new(&env, &contract_id);
+    let contract_id = env.register(hermes::Hermes, ());
+    let client = hermes::HermesClient::new(&env, &contract_id);
     client.initialize(&admin, &Some(200i128), &None);
 
     // Register a Stellar Asset contract and wire it into the disputes contract.
@@ -133,7 +133,7 @@ fn make_market(env: &Env, contract_id: &Address, admin: &Address, market_id: &Sy
         bet_deadline: 0,
         dispute_window_seconds: DISPUTE_PERIOD_SECS,
         winnings_swept: false,
-        timelock_config: predictify_hybrid::timelock::MarketTimelockConfig::default(),
+        timelock_config: hermes::timelock::MarketTimelockConfig::default(),
         dispute_stake_floor: None,
         max_participants: None,
         min_bet_amount: None,
@@ -198,8 +198,8 @@ fn xct_process_dispute_unconfigured_token() {
     env.mock_all_auths();
 
     let admin = Address::generate(&env);
-    let contract_id = env.register(predictify_hybrid::PredictifyHybrid, ());
-    let client = predictify_hybrid::PredictifyHybridClient::new(&env, &contract_id);
+    let contract_id = env.register(hermes::Hermes, ());
+    let client = hermes::HermesClient::new(&env, &contract_id);
     client.initialize(&admin, &Some(200i128), &None);
 
     // Intentionally do NOT set the token ID.
@@ -394,7 +394,7 @@ fn xct_resolve_dispute_refund_succeeds() {
         bet_deadline: 0,
         dispute_window_seconds: DISPUTE_PERIOD_SECS,
         winnings_swept: false,
-        timelock_config: predictify_hybrid::timelock::MarketTimelockConfig::default(),
+        timelock_config: hermes::timelock::MarketTimelockConfig::default(),
         dispute_stake_floor: None,
         max_participants: None,
         min_bet_amount: None,
@@ -485,7 +485,7 @@ fn xct_resolve_dispute_contract_insufficient_balance() {
         bet_deadline: 0,
         dispute_window_seconds: DISPUTE_PERIOD_SECS,
         winnings_swept: false,
-        timelock_config: predictify_hybrid::timelock::MarketTimelockConfig::default(),
+        timelock_config: hermes::timelock::MarketTimelockConfig::default(),
         dispute_stake_floor: None,
         max_participants: None,
         min_bet_amount: None,

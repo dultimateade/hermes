@@ -1,7 +1,7 @@
 # Markets Module Refactoring - Completion Summary
 
 ## Objective
-Split `contracts/predictify-hybrid/src/markets.rs` into focused lifecycle, pricing, and liquidity modules while preserving existing behavior and reducing module complexity.
+Split `contracts/hermes/src/markets.rs` into focused lifecycle, pricing, and liquidity modules while preserving existing behavior and reducing module complexity.
 
 ## Completion Status
 ✅ **COMPLETE** - All acceptance criteria met
@@ -11,10 +11,10 @@ Split `contracts/predictify-hybrid/src/markets.rs` into focused lifecycle, prici
 ### File Structure
 ```
 Before:
-contracts/predictify-hybrid/src/markets.rs (4,395 lines - monolithic)
+contracts/hermes/src/markets.rs (4,395 lines - monolithic)
 
 After:
-contracts/predictify-hybrid/src/markets/
+contracts/hermes/src/markets/
 ├── mod.rs              (23 lines - public API and re-exports)
 ├── lifecycle.rs        (2,140 lines - creation, state, pause)
 ├── validation.rs       (1,201 lines - validation, caching, helpers)
@@ -36,7 +36,7 @@ Additional:
 - `MarketPauseManager`: Market pause/resume functionality
 - Tests: `lifecycle_tests` module with integration tests
 
-#### **validation.rs** - Input validation and market state validation  
+#### **validation.rs** - Input validation and market state validation
 - `MarketValidator`: Comprehensive parameter and state validation
 - `MarketReadCache`: Instance storage cache for performance
 - `MarketTestHelpers`: Test utilities and fixtures

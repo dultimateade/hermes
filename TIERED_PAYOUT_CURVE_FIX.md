@@ -157,19 +157,19 @@ Replace the FUTURE comment in `process_claim` with actual implementation:
 ```rust
 pub fn process_claim(env: &Env, user: Address, market_id: Symbol) -> Result<i128, Error> {
     // ... existing validation ...
-    
+
     // Add TIERED payout curve validation
     if let Some(curve) = &market.payout_curve {
         let winning_outcome = market.get_winning_outcome()
             .ok_or(Error::MarketNotResolved)?;
-        
+
         // CRITICAL: Check for outcome conflict
         if curve.runner_up_outcome == winning_outcome {
             // Fallback to winner-takes-all
             return apply_winner_takes_all_payout(env, &user, &market)?;
         }
     }
-    
+
     // ... rest of existing logic ...
 }
 ```
@@ -184,18 +184,18 @@ fn apply_winner_takes_all_payout(
 ) -> Result<i128, Error> {
     let user_outcome = market.votes.get(user.clone())
         .ok_or(Error::NothingToClaim)?;
-    
+
     let user_stake = market.stakes.get(user.clone()).unwrap_or(0);
-    
+
     // Only pay if user voted for winning outcome
     if !market.is_winning_outcome(&user_outcome) {
         return Ok(0);
     }
-    
+
     // Calculate total winning stake (without curve distribution)
     let winning_outcomes = market.winning_outcomes.as_ref()
         .ok_or(Error::MarketNotResolved)?;
-    
+
     let mut winning_total = 0;
     for outcome in winning_outcomes.iter() {
         for (voter, voted_outcome) in market.votes.iter() {
@@ -204,7 +204,7 @@ fn apply_winner_takes_all_payout(
             }
         }
     }
-    
+
     // Use standard payout calculation with correct totals
     let cfg = crate::config::ConfigManager::get_config(env)?;
     let payout = MarketUtils::calculate_payout(
@@ -213,7 +213,7 @@ fn apply_winner_takes_all_payout(
         market.total_staked,
         cfg.fees.platform_fee_percentage,
     )?;
-    
+
     Ok(payout)
 }
 ```
@@ -251,7 +251,7 @@ When TIERED curves are added:
 
 ## Files Modified
 
-- `/workspaces/hermes/contracts/predictify-hybrid/src/voting.rs`
+- `/workspaces/hermes/contracts/hermes/src/voting.rs`
   - Added module-level documentation (35 lines)
   - Enhanced `process_claim` documentation (59 lines)
   - Added `tiered_payout_helpers` module (111 lines)

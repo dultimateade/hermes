@@ -87,7 +87,7 @@ All fuzz targets follow the established pattern from existing targets in:
 - `contracts/disputes/fuzz/targets/main.rs`
 - `contracts/oracles/fuzz/targets/main.rs`
 - `contracts/resolution/fuzz/targets/main.rs`
-- `contracts/predictify-hybrid/fuzz/targets/resolve.rs`
+- `contracts/hermes/fuzz/targets/resolve.rs`
 
 ### Key Design Decisions
 
@@ -137,7 +137,7 @@ cargo +nightly fuzz run --fuzz-dir contracts/markets/fuzz place_bet
 - ✓ disputes
 - ✓ oracles
 - ✓ resolution
-- ✓ predictify-hybrid
+- ✓ hermes
 - ✗ **markets** (handles most funds - CRITICAL)
 - ✗ **fees** (collects platform revenue - HIGH)
 - ✗ admin
@@ -148,7 +148,7 @@ cargo +nightly fuzz run --fuzz-dir contracts/markets/fuzz place_bet
 - ✓ disputes
 - ✓ oracles
 - ✓ resolution
-- ✓ predictify-hybrid
+- ✓ hermes
 - ✓ **markets** (NEW - place_bet, claim_winnings)
 - ✓ **fees** (NEW - collect_fees)
 - ✗ admin

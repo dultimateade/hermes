@@ -30,7 +30,7 @@ The market leaderboard feature implementation is **95% complete**. All core logi
 
 Add call to `MarketLeaderboard::upsert` in the `place_bet` function after stake update.
 
-**Location**: `contracts/predictify-hybrid/src/bets.rs` – `place_bet` function
+**Location**: `contracts/hermes/src/bets.rs` – `place_bet` function
 
 **Code to add**:
 ```rust
@@ -53,7 +53,7 @@ let _ = MarketLeaderboard::upsert(
 
 Add read-only view function to expose leaderboard data.
 
-**Location**: `contracts/predictify-hybrid/src/lib.rs` – in appropriate `#[contractimpl]` block
+**Location**: `contracts/hermes/src/lib.rs` – in appropriate `#[contractimpl]` block
 
 **Code to add**:
 ```rust
@@ -103,7 +103,7 @@ Add leaderboard capacity field to market struct if not already present.
 1. **Add integration in bets.rs**: Call `MarketLeaderboard::upsert` in `place_bet`
 2. **Add public API in lib.rs**: Expose `get_market_leaderboard` function
 3. **Add integration tests**: Verify leaderboard updates on bets
-4. **Run full test suite**: `cargo test -p predictify-hybrid`
+4. **Run full test suite**: `cargo test -p hermes`
 5. **Gas profiling**: Measure and document gas costs
 6. **Deploy to testnet**: Validate performance at scale
 
@@ -111,9 +111,9 @@ Add leaderboard capacity field to market struct if not already present.
 
 ## Files That Need Changes
 
-- [ ] `contracts/predictify-hybrid/src/bets.rs` – Add upsert call
-- [ ] `contracts/predictify-hybrid/src/lib.rs` – Add public API function
-- [ ] `contracts/predictify-hybrid/src/types.rs` – Possibly add `leaderboard_capacity` field to market struct
+- [ ] `contracts/hermes/src/bets.rs` – Add upsert call
+- [ ] `contracts/hermes/src/lib.rs` – Add public API function
+- [ ] `contracts/hermes/src/types.rs` – Possibly add `leaderboard_capacity` field to market struct
 
 ---
 
@@ -135,7 +135,7 @@ Add leaderboard capacity field to market struct if not already present.
 
 ---
 
-**Status**: Ready for PR + integration  
-**Estimated Integration Time**: 30 minutes  
-**Estimated Review Time**: 20 minutes  
+**Status**: Ready for PR + integration
+**Estimated Integration Time**: 30 minutes
+**Estimated Review Time**: 20 minutes
 

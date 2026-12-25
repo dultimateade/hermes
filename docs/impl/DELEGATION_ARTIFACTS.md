@@ -5,7 +5,7 @@ This document catalogs all files created and modified for the voting delegation 
 ## New Files Created (6)
 
 ### 1. Core Module Implementation
-**File**: `contracts/predictify-hybrid/src/delegation.rs`
+**File**: `contracts/hermes/src/delegation.rs`
 - **Lines**: 654
 - **Description**: Core delegation registry module with storage, data structures, and manager
 - **Key Components**:
@@ -17,7 +17,7 @@ This document catalogs all files created and modified for the voting delegation 
   - 7 unit tests
 
 ### 2. Voting Integration Module
-**File**: `contracts/predictify-hybrid/src/voting_delegation_integration.rs`
+**File**: `contracts/hermes/src/voting_delegation_integration.rs`
 - **Lines**: 202
 - **Description**: Integration utilities for voting system with delegation support
 - **Key Components**:
@@ -26,7 +26,7 @@ This document catalogs all files created and modified for the voting delegation 
   - Integration tests
 
 ### 3. Authentication Boundary Tests
-**File**: `contracts/predictify-hybrid/tests/delegation_auth_tests.rs`
+**File**: `contracts/hermes/tests/delegation_auth_tests.rs`
 - **Lines**: 520
 - **Description**: Comprehensive authorization tests for all delegation entrypoints
 - **Test Categories**:
@@ -38,7 +38,7 @@ This document catalogs all files created and modified for the voting delegation 
 - **Total Tests**: 15
 
 ### 4. Security & Edge Case Tests
-**File**: `contracts/predictify-hybrid/tests/delegation_security_tests.rs`
+**File**: `contracts/hermes/tests/delegation_security_tests.rs`
 - **Lines**: 613
 - **Description**: Security-focused tests covering edge cases and constraints
 - **Test Categories**:
@@ -82,7 +82,7 @@ This document catalogs all files created and modified for the voting delegation 
 ## Modified Files (3)
 
 ### 1. Error Codes Definition
-**File**: `contracts/predictify-hybrid/src/err.rs`
+**File**: `contracts/hermes/src/err.rs`
 - **Changes**: Added 9 new error codes (550-558)
 - **Error Codes Added**:
   - 550: DelegationNotFound
@@ -96,7 +96,7 @@ This document catalogs all files created and modified for the voting delegation 
   - 558: DelegationInvalidParams
 
 ### 2. Contract Entrypoints
-**File**: `contracts/predictify-hybrid/src/lib.rs`
+**File**: `contracts/hermes/src/lib.rs`
 - **Changes**:
   - Added `mod delegation;` declaration (line ~15)
   - Added `mod voting_delegation_integration;` declaration (line ~73)
@@ -110,7 +110,7 @@ This document catalogs all files created and modified for the voting delegation 
     - `get_revocation_history(delegator, delegate) -> Result<Vec<Revocation>, Error>`
 
 ### 3. Error Stability Tests
-**File**: `contracts/predictify-hybrid/tests/err_stability.rs`
+**File**: `contracts/hermes/tests/err_stability.rs`
 - **Changes**:
   - Added 9 new error codes to snapshot
   - Updated error count from 120 to 129
@@ -160,7 +160,7 @@ This document catalogs all files created and modified for the voting delegation 
 /workspaces/hermes/
 ├── DELEGATION_IMPLEMENTATION_SUMMARY.md (new)
 ├── DELEGATION_ARTIFACTS.md (this file, new)
-├── contracts/predictify-hybrid/
+├── contracts/hermes/
 │   ├── src/
 │   │   ├── delegation.rs (new, 654 lines)
 │   │   ├── voting_delegation_integration.rs (new, 202 lines)

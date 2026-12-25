@@ -9,7 +9,7 @@
 ## 📋 Commit Message
 
 ```
-fix(predictify-hybrid): Replace market analytics placeholder fee values with stored fee data
+fix(hermes): Replace market analytics placeholder fee values with stored fee data
 
 Replace hardcoded zeros in get_fee_analytics() with actual stored fee data
 
@@ -37,14 +37,14 @@ regardless of fees actually collected, breaking fee monitoring and reporting.
 ## 📁 Files Changed
 
 ### Code Changes (3 files, 10 lines changed)
-- **`contracts/predictify-hybrid/src/market_analytics.rs`**
+- **`contracts/hermes/src/market_analytics.rs`**
   - Lines 317-370: Fixed `get_fee_analytics()` to read from storage
   - Replaced hardcoded zeros with actual stored values
-  
-- **`contracts/predictify-hybrid/src/lib.rs`**
+
+- **`contracts/hermes/src/lib.rs`**
   - Line 93: Made `market_analytics` module public
-  
-- **`contracts/predictify-hybrid/tests/fee_analytics_tests.rs`** [NEW]
+
+- **`contracts/hermes/tests/fee_analytics_tests.rs`** [NEW]
   - 249 lines: Added 6 comprehensive regression/boundary/success tests
 
 ### Documentation (8 files)
@@ -103,7 +103,7 @@ When creating the pull request, use this description:
 
 ```markdown
 ## Issue
-[predictify-hybrid] Replace market analytics placeholder fee values with stored fee data
+[hermes] Replace market analytics placeholder fee values with stored fee data
 
 ## Overview
 Fixed `MarketAnalyticsManager::get_fee_analytics()` to read from persistent storage key "tot_fees" instead of returning hardcoded zeros.

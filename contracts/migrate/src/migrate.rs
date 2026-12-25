@@ -1,4 +1,4 @@
-//! Migration script for error types across the Predictify contract ecosystem.
+//! Migration script for error types across the Hermes contract ecosystem.
 //!
 //! This module provides a sketch for migrating error data between contract
 //! versions. It is intended to be extended as the error surface of each
@@ -261,7 +261,7 @@ mod tests {
     #[test]
     fn accepts_boundary_version_values() {
         let env = Env::default();
-        
+
         // Boundary: from_version = 1, to_version = 2 (minimum progression)
         let record = MigrationRecord {
             from_version: 1,

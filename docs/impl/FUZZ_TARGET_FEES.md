@@ -1,16 +1,16 @@
-# FUZZ_TARGET_FEES — predictify-hybrid fees fuzzer (cargo-fuzz + libFuzzer)
+# FUZZ_TARGET_FEES — hermes fees fuzzer (cargo-fuzz + libFuzzer)
 
 - **Campaign**: GrantFox FWC26 (Stellar Wave)
 - **Issue companion**: `FEES_WORKSPACE_BLOCKERS.md` (workspace prerequisites — must be resolved before any harness code runs)
-- **Target crate**: `predictify-hybrid` (package at `contracts/predictify-hybrid/`)
-- **Harness home** (after scaffolding resolves): `contracts/predictify-hybrid/fuzz/targets/fees.rs`
+- **Target crate**: `hermes` (package at `contracts/hermes/`)
+- **Harness home** (after scaffolding resolves): `contracts/hermes/fuzz/targets/fees.rs`
 - **Sibling harness pattern**: Mirrors `contracts/disputes/fuzz/targets/main.rs` in structure, byte-corpus action dispatch, error-whitelist policy, and `AdvanceLedger` time-travel primitive. No new patterns are introduced by this design.
 
 ---
 
 ## 1. Purpose
 
-This fuzz target exercises the **fees module** of the Predictify hybrid oracle + prediction-market contract with maximally malformed, boundary-condition, and replay-order inputs. Its job is threefold:
+This fuzz target exercises the **fees module** of the Hermes oracle + prediction-market contract with maximally malformed, boundary-condition, and replay-order inputs. Its job is threefold:
 
 1. Expose arithmetic / boundary bugs in the six numeric fields of `FeeConfig` (platform_fee_percentage, creation_fee, min_fee_amount, max_fee_amount, collection_threshold, plus the bool `fees_enabled`).
 2. Hammer the **commit → reveal → (apply/cancel)** state machine with mismatched commitments, double-commits, double-reveals, cross-admin reveal, and time-travel around the `config.apply_eta` window.
@@ -30,14 +30,14 @@ cargo +nightly install cargo-fuzz --version "^0.12"
 Run from repo root after `FEES_WORKSPACE_BLOCKERS.md` checklist is complete:
 
 ```
-cargo +nightly fuzz run --fuzz-dir contracts/predictify-hybrid/fuzz fees -- \
+cargo +nightly fuzz run --fuzz-dir contracts/hermes/fuzz fees -- \
     -max_len=524288 -rss_limit_mb=4096 -timeout=30 -jobs=16
 ```
 
 Deterministic-replay of a crashing corpus artifact:
 
 ```
-cargo +nightly fuzz run --fuzz-dir contracts/predictify-hybrid/fuzz fees \
+cargo +nightly fuzz run --fuzz-dir contracts/hermes/fuzz fees \
     path/to/corpus_artifact -- -runs=1
 ```
 
@@ -48,23 +48,23 @@ These CLI flags are identical to the disputes harness; the two harnesses are int
 As with the disputes harness, `cargo fuzz` uses a per-target working corpus
 directory that is created on first run and is **not** checked in:
 
-- Fees harness (this target): `contracts/predictify-hybrid/fuzz/corpus/fees/`
+- Fees harness (this target): `contracts/hermes/fuzz/corpus/fees/`
 - Disputes harness (reference): `contracts/disputes/fuzz/corpus/main/`
 
 A fresh clone therefore starts from an empty corpus. To initialise a meaningful
 starting corpus, place hand-crafted byte files (each a concatenation of 15-byte
 action chunks — see Section 3.2) in a seed directory such as
-`contracts/predictify-hybrid/fuzz/seeds/fees/`, then pass that directory to
+`contracts/hermes/fuzz/seeds/fees/`, then pass that directory to
 libFuzzer with `-seed_inputs`:
 
 ```
-cargo +nightly fuzz run --fuzz-dir contracts/predictify-hybrid/fuzz fees \
-    contracts/predictify-hybrid/fuzz/corpus/fees \
-    -- -seed_inputs=contracts/predictify-hybrid/fuzz/seeds/fees
+cargo +nightly fuzz run --fuzz-dir contracts/hermes/fuzz fees \
+    contracts/hermes/fuzz/corpus/fees \
+    -- -seed_inputs=contracts/hermes/fuzz/seeds/fees
 ```
 
 Alternatively, copy the seed files straight into
-`contracts/predictify-hybrid/fuzz/corpus/fees/` before the first run. The
+`contracts/hermes/fuzz/corpus/fees/` before the first run. The
 disputes harness documents the same flow under "Seeding the corpus" in
 `contracts/disputes/FUZZ_TARGET.md`.
 
@@ -76,7 +76,7 @@ disputes harness documents the same flow under "Seeding the corpus" in
 
 1. `fuzz_target!(|data: &[u8]| {` — outer loop.
 2. `let env = Env::default();` with `env.mock_all_auths()` so auth-required entrypoints succeed or fail deterministically with `Error::Unauthorized` on deliberately misused callers.
-3. Register the contract once per iteration via `env.register(PredictifyHybrid, ());` and obtain the contract ID with `env.current_contract_address()` for storage reads.
+3. Register the contract once per iteration via `env.register(Hermes, ());` and obtain the contract ID with `env.current_contract_address()` for storage reads.
 4. Construct a `FixtureState` struct (mirrors disputes `FixtureState`) that owns:
    - `users: Vec<Address>` — 8 predetermined `Address::generate(&env)` users (0 = admin, rest = unprivileged)
    - `markets: Vec<Symbol>` — 8 predetermined `symbol_short!("FA" + u)` markets (0..7)
@@ -228,7 +228,7 @@ Target: **95% line coverage on the `mod fees;` source** once scaffolding deliver
    - C14: `get_fee_analytics` for TimeFrame::Hour with empty storage → default analytics struct.
    - C15: `get_fee_withdrawal_schedule` on empty storage → default schedule, never panics.
    - C16: cycle Set → Reveal → Apply → Collect → Analytics → Schedule → AdvanceLedger, all in one, for round-trip.
-2. Coverage tool: `cargo +nightly fuzz coverage --fuzz-dir contracts/predictify-hybrid/fuzz fees` (same cmd as disputes harness — doc parity).
+2. Coverage tool: `cargo +nightly fuzz coverage --fuzz-dir contracts/hermes/fuzz fees` (same cmd as disputes harness — doc parity).
 
 ---
 

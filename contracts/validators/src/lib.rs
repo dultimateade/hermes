@@ -1,6 +1,6 @@
 //! Validators contract — NatSpec-style rustdoc on every public entrypoint.
 //!
-//! Provides an on-chain validator registry for the Predictify prediction-market
+//! Provides an on-chain validator registry for the Hermes prediction-market
 //! platform.  Validators stake tokens to participate in outcome resolution; the
 //! admin controls registration policy and can pause the subsystem in an
 //! emergency.
@@ -58,7 +58,7 @@ use crate::events::{next_nonce, publish};
 
 /// The Validators contract.
 ///
-/// Register, manage, and query on-chain validators for the Predictify platform.
+/// Register, manage, and query on-chain validators for the Hermes platform.
 #[contract]
 pub struct ValidatorsContract;
 

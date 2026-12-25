@@ -16,7 +16,7 @@ make fuzz-fees
 make fuzz-markets
 make fuzz-monitor
 make fuzz-oracles
-make fuzz-predictify-hybrid
+make fuzz-hermes
 make fuzz-resolution
 make fuzz-validators
 ```
@@ -35,12 +35,12 @@ uses `-max_total_time=60`.
 | markets | `claim_winnings` | `contracts/markets/fuzz/targets/claim_winnings.rs` |
 | monitor | `cap_sequence` | `contracts/monitor/fuzz/targets/cap_sequence.rs` |
 | oracles | `main` | `contracts/oracles/fuzz/targets/main.rs` |
-| predictify-hybrid | `market_lifecycle` | `contracts/predictify-hybrid/fuzz/targets/market_lifecycle.rs` |
-| predictify-hybrid | `betting_payout` | `contracts/predictify-hybrid/fuzz/targets/betting_payout.rs` |
-| predictify-hybrid | `dispute_escalation` | `contracts/predictify-hybrid/fuzz/targets/dispute_escalation.rs` |
+| hermes | `market_lifecycle` | `contracts/hermes/fuzz/targets/market_lifecycle.rs` |
+| hermes | `betting_payout` | `contracts/hermes/fuzz/targets/betting_payout.rs` |
+| hermes | `dispute_escalation` | `contracts/hermes/fuzz/targets/dispute_escalation.rs` |
 | resolution | `main` | `contracts/resolution/fuzz/targets/main.rs` |
 | validators | `registration_rotation` | `contracts/validators/fuzz/targets/registration_rotation.rs` |
 
-`contracts/predictify-hybrid/fuzz/targets/resolve.rs` is a placeholder without
+`contracts/hermes/fuzz/targets/resolve.rs` is a placeholder without
 a `fuzz_target!` entry point and is therefore not registered as a runnable
 target.

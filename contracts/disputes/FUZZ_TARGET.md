@@ -3,9 +3,9 @@
 ## Overview
 
 This document describes the `cargo-fuzz` target for the disputes subsystem
-of the Predictify Hybrid contract.  The target lives at
+of the Hermes contract.  The target lives at
 `contracts/disputes/fuzz/targets/main.rs` and exercises
-`predictify_hybrid::disputes::DisputeManager` via a structured byte corpus.
+`hermes::disputes::DisputeManager` via a structured byte corpus.
 
 No new public API was introduced.  The fuzz target and edge-case test suite
 are **test-only** additions that do not affect the deployed contract.
@@ -183,7 +183,7 @@ replay.
 ## Bug fix
 
 Two stray closing braces (`}`) in
-`contracts/predictify-hybrid/src/disputes.rs` (lines 2907 and 3053) that
+`contracts/hermes/src/disputes.rs` (lines 2907 and 3053) that
 caused an "unexpected closing delimiter" parse error have been removed.
 These were orphaned method-close braces duplicated inside the `DisputeUtils`
 `impl` block.

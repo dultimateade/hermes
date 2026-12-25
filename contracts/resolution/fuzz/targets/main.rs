@@ -1,14 +1,14 @@
 //! Cargo-fuzz target for the resolution contract subsystem (GrantFox FWC26, issue #935).
 //!
-//! Exercises the full market resolution lifecycle via `predictify-hybrid`:
+//! Exercises the full market resolution lifecycle via `hermes`:
 //!
 //! | Action                   | Entry point                                  |
 //! |--------------------------|----------------------------------------------|
-//! | Manual Single Resolution | `PredictifyHybrid::resolve_market_manual`    |
-//! | Manual Tied Resolution   | `PredictifyHybrid::resolve_market_with_ties` |
-//! | Force Resolution         | `PredictifyHybrid::force_resolve_market`     |
-//! | Oracle Resolution        | `PredictifyHybrid::resolve_market`           |
-//! | Dispute Resolution       | `PredictifyHybrid::resolve_dispute`          |
+//! | Manual Single Resolution | `Hermes::resolve_market_manual`    |
+//! | Manual Tied Resolution   | `Hermes::resolve_market_with_ties` |
+//! | Force Resolution         | `Hermes::force_resolve_market`     |
+//! | Oracle Resolution        | `Hermes::resolve_market`           |
+//! | Dispute Resolution       | `Hermes::resolve_dispute`          |
 //! | Advance Ledger Time      | `env.ledger().set(...)`                      |
 //!
 //! ## Boundary conditions & security invariants
@@ -49,10 +49,10 @@
 #![no_main]
 
 use libfuzzer_sys::fuzz_target;
-use predictify_hybrid::{
+use hermes::{
     storage::{AdminStorage, TokenStorage},
     types::{OracleConfig, OracleProvider},
-    Error, PredictifyHybridClient,
+    Error, HermesClient,
 };
 use soroban_sdk::{
     testutils::{Address as _, Ledger, LedgerInfo},
@@ -69,8 +69,8 @@ const RESOLUTION_PERIOD_SECS: u64 = 86_400;
 /// Setup test contract environment, admin authority, and underlying SAC token.
 fn setup_contract(env: &Env) -> (Address, Address) {
     let admin = Address::generate(env);
-    let cid = env.register(predictify_hybrid::PredictifyHybrid, ());
-    let client = PredictifyHybridClient::new(env, &cid);
+    let cid = env.register(hermes::Hermes, ());
+    let client = HermesClient::new(env, &cid);
 
     let _ = client.try_initialize(&admin, &Some(200i128), &None);
 
@@ -94,10 +94,10 @@ fn fund_user(env: &Env, contract_id: &Address, token_id: &Address, user: &Addres
     token_client.approve(user, contract_id, &i128::MAX, &1_000_000u32);
 }
 
-/// Helper to create a test market in predictify-hybrid.
+/// Helper to create a test market in hermes.
 fn create_test_market(
     env: &Env,
-    client: &PredictifyHybridClient,
+    client: &HermesClient,
     admin: &Address,
     market_idx: u8,
 ) -> Symbol {
@@ -146,7 +146,7 @@ fuzz_target!(|data: &[u8]| {
     env.mock_all_auths();
 
     let (admin, contract_id) = setup_contract(&env);
-    let client = PredictifyHybridClient::new(&env, &contract_id);
+    let client = HermesClient::new(&env, &contract_id);
 
     let token_id = match env.as_contract(&contract_id, || TokenStorage::get_token_id(&env).ok()) {
         Some(t) => t,

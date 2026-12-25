@@ -48,7 +48,7 @@ Establishes a voting delegation from the delegator to the delegate. If the deleg
 
 ```rust
 // Example: Cold storage delegates to hot wallet
-PredictifyHybrid::delegate_votes(
+Hermes::delegate_votes(
     env,
     cold_storage_address,    // delegator
     hot_wallet_address,      // delegate
@@ -66,7 +66,7 @@ Revokes a delegation by the delegator. This is the primary revocation mechanism 
 
 ```rust
 // Example: Cold storage revokes delegation
-PredictifyHybrid::unset_delegate(
+Hermes::unset_delegate(
     env,
     cold_storage_address,
     hot_wallet_address,
@@ -84,7 +84,7 @@ Allows a delegate to self-revoke their voting authority. This is useful for imme
 
 ```rust
 // Example: Hot wallet self-revokes due to compromise
-PredictifyHybrid::revoke_delegation(
+Hermes::revoke_delegation(
     env,
     cold_storage_address,
     hot_wallet_address,  // delegate self-revokes
@@ -98,7 +98,7 @@ PredictifyHybrid::revoke_delegation(
 Check if a delegation exists.
 
 ```rust
-if PredictifyHybrid::has_delegation(env, delegator, delegate) {
+if Hermes::has_delegation(env, delegator, delegate) {
     println!("Delegation is active");
 }
 ```
@@ -108,7 +108,7 @@ if PredictifyHybrid::has_delegation(env, delegator, delegate) {
 Get the currently active delegate for a delegator.
 
 ```rust
-match PredictifyHybrid::get_active_delegate(env, delegator) {
+match Hermes::get_active_delegate(env, delegator) {
     Some(delegate) => println!("Currently delegating to: {}", delegate),
     None => println!("No active delegation"),
 }
@@ -119,7 +119,7 @@ match PredictifyHybrid::get_active_delegate(env, delegator) {
 Get all delegations for a delegator (typically 0 or 1).
 
 ```rust
-let delegations = PredictifyHybrid::get_delegations_by_delegator(env, delegator)?;
+let delegations = Hermes::get_delegations_by_delegator(env, delegator)?;
 for dlg in delegations {
     println!("Delegated since: {}", dlg.activated_at);
 }
@@ -130,7 +130,7 @@ for dlg in delegations {
 Get the audit trail of revocations for compliance purposes.
 
 ```rust
-let history = PredictifyHybrid::get_revocation_history(env, delegator, delegate)?;
+let history = Hermes::get_revocation_history(env, delegator, delegate)?;
 println!("Revocations: {}", history.len());
 ```
 
@@ -180,7 +180,7 @@ Voting stakes and earnings are always attributed to the delegator (the account w
 let cold_storage = Address::from_string("G..."); // Multi-sig account
 let hot_wallet = Address::from_string("G...");   // Single hot wallet
 
-PredictifyHybrid::delegate_votes(env, cold_storage, hot_wallet)?;
+Hermes::delegate_votes(env, cold_storage, hot_wallet)?;
 ```
 
 #### 2. Hot Wallet Setup
@@ -192,7 +192,7 @@ PredictifyHybrid::delegate_votes(env, cold_storage, hot_wallet)?;
 
 ```rust
 // Hot wallet votes on behalf of cold storage
-let vote_result = PredictifyHybrid::vote_on_market(
+let vote_result = Hermes::vote_on_market(
     env,
     hot_wallet,          // Authority comes from this account
     market_id,
@@ -210,13 +210,13 @@ let vote_result = PredictifyHybrid::vote_on_market(
 ```rust
 // Emergency: Revoke delegation if hot wallet is compromised
 if breach_detected {
-    PredictifyHybrid::unset_delegate(
+    Hermes::unset_delegate(
         env,
         cold_storage,
         compromised_hot_wallet,
     )?;
     // Immediately deploy new hot wallet
-    PredictifyHybrid::delegate_votes(
+    Hermes::delegate_votes(
         env,
         cold_storage,
         new_hot_wallet,
@@ -233,11 +233,11 @@ if breach_detected {
 
 ```rust
 // Verify current delegation configuration
-let active = PredictifyHybrid::get_active_delegate(env, cold_storage)?;
+let active = Hermes::get_active_delegate(env, cold_storage)?;
 assert_eq!(active, Some(expected_hot_wallet), "Delegation mismatch!");
 
 // Audit revocation history
-let history = PredictifyHybrid::get_revocation_history(
+let history = Hermes::get_revocation_history(
     env,
     cold_storage,
     old_hot_wallet,
@@ -253,13 +253,13 @@ Each delegator can have only one active delegate. Attempting to delegate to a se
 
 ```rust
 // First delegation
-PredictifyHybrid::delegate_votes(env, cold_storage, wallet_a)?;
+Hermes::delegate_votes(env, cold_storage, wallet_a)?;
 
 // This replaces the first delegation
-PredictifyHybrid::delegate_votes(env, cold_storage, wallet_b)?;
+Hermes::delegate_votes(env, cold_storage, wallet_b)?;
 
 // wallet_a is no longer authorized
-assert!(!PredictifyHybrid::has_delegation(env, cold_storage, wallet_a));
+assert!(!Hermes::has_delegation(env, cold_storage, wallet_a));
 ```
 
 #### Circular Delegation Prevention
@@ -268,10 +268,10 @@ The system prevents direct circular delegation (A→B→A):
 
 ```rust
 // A → B
-PredictifyHybrid::delegate_votes(env, addr_a, addr_b)?;
+Hermes::delegate_votes(env, addr_a, addr_b)?;
 
 // B → A fails (circular)
-let result = PredictifyHybrid::delegate_votes(env, addr_b, addr_a);
+let result = Hermes::delegate_votes(env, addr_b, addr_a);
 assert!(result.is_err(), "Circular delegation prevented");
 ```
 
@@ -282,7 +282,7 @@ assert!(result.is_err(), "Circular delegation prevented");
 An account cannot delegate to itself:
 
 ```rust
-let result = PredictifyHybrid::delegate_votes(env, account, account);
+let result = Hermes::delegate_votes(env, account, account);
 assert!(result.is_err(), "Self-delegation prevented");
 ```
 

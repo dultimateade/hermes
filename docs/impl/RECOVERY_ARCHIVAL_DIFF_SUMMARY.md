@@ -19,14 +19,14 @@ const RECOVERY_LIFETIME_THRESHOLD: u32 = 31 * 17_280;
 ```diff
     fn append_history_entry(env: &Env, market_id: &Symbol, record: &MarketRecovery) {
         let mut history = Self::load_history_direct(env, market_id);
-+        
++
 +        // Enforce buffer size limit: if at max capacity, archive and remove oldest entry
 +        if history.len() >= MAX_RECOVERY_HISTORY_ENTRIES {
 +            let oldest = history.remove(0);
 +            // Emit archival event so external systems can capture the dropped record
 +            EventEmitter::emit_recovery_history_archived(env, market_id, &oldest);
 +        }
-+        
++
         history.push_back(RecoveryHistoryEntry {
             record: record.clone(),
             recorded_at: env.ledger().timestamp(),
@@ -278,17 +278,17 @@ const RECOVERY_LIFETIME_THRESHOLD: u32 = 31 * 17_280;
 
 Run all new tests with:
 ```bash
-cargo test --package predictify-hybrid recovery::tests::test_recovery_history
+cargo test --package hermes recovery::tests::test_recovery_history
 ```
 
 Or individually:
 ```bash
-cargo test --package predictify-hybrid recovery::tests::test_recovery_history_buffer_limit_enforcement -- --nocapture
-cargo test --package predictify-hybrid recovery::tests::test_recovery_history_oldest_removed_at_limit -- --nocapture
-cargo test --package predictify-hybrid recovery::tests::test_recovery_history_max_entries_constant -- --nocapture
-cargo test --package predictify-hybrid recovery::tests::test_recovery_history_archival_event_emission -- --nocapture
-cargo test --package predictify-hybrid recovery::tests::test_recovery_history_no_loss_until_limit -- --nocapture
-cargo test --package predictify-hybrid recovery::tests::test_recovery_history_continuous_archival -- --nocapture
+cargo test --package hermes recovery::tests::test_recovery_history_buffer_limit_enforcement -- --nocapture
+cargo test --package hermes recovery::tests::test_recovery_history_oldest_removed_at_limit -- --nocapture
+cargo test --package hermes recovery::tests::test_recovery_history_max_entries_constant -- --nocapture
+cargo test --package hermes recovery::tests::test_recovery_history_archival_event_emission -- --nocapture
+cargo test --package hermes recovery::tests::test_recovery_history_no_loss_until_limit -- --nocapture
+cargo test --package hermes recovery::tests::test_recovery_history_continuous_archival -- --nocapture
 ```
 
 ---

@@ -1,7 +1,7 @@
 CARGO ?= cargo
 CARGO_MANIFESTS := $(sort $(wildcard contracts/*/Cargo.toml contracts/*/fuzz/Cargo.toml))
 
-.PHONY: test fuzz-all fuzz-disputes fuzz-fees fuzz-markets fuzz-monitor fuzz-oracles fuzz-predictify-hybrid fuzz-resolution fuzz-validators
+.PHONY: test fuzz-all fuzz-disputes fuzz-fees fuzz-markets fuzz-monitor fuzz-oracles fuzz-hermes fuzz-resolution fuzz-validators
 test:
 	cargo test --workspace
 
@@ -22,7 +22,7 @@ fuzz-all:
 	$(MAKE) --no-print-directory fuzz-markets && \
 	$(MAKE) --no-print-directory fuzz-monitor && \
 	$(MAKE) --no-print-directory fuzz-oracles && \
-	$(MAKE) --no-print-directory fuzz-predictify-hybrid && \
+	$(MAKE) --no-print-directory fuzz-hermes && \
 	$(MAKE) --no-print-directory fuzz-resolution && \
 	$(MAKE) --no-print-directory fuzz-validators
 
@@ -43,10 +43,10 @@ fuzz-monitor:
 fuzz-oracles:
 	cargo +nightly fuzz run --fuzz-dir contracts/oracles/fuzz main -- -max_total_time=60
 
-fuzz-predictify-hybrid:
-	cargo +nightly fuzz run --fuzz-dir contracts/predictify-hybrid/fuzz market_lifecycle -- -max_total_time=60
-	cargo +nightly fuzz run --fuzz-dir contracts/predictify-hybrid/fuzz betting_payout -- -max_total_time=60
-	cargo +nightly fuzz run --fuzz-dir contracts/predictify-hybrid/fuzz dispute_escalation -- -max_total_time=60
+fuzz-hermes:
+	cargo +nightly fuzz run --fuzz-dir contracts/hermes/fuzz market_lifecycle -- -max_total_time=60
+	cargo +nightly fuzz run --fuzz-dir contracts/hermes/fuzz betting_payout -- -max_total_time=60
+	cargo +nightly fuzz run --fuzz-dir contracts/hermes/fuzz dispute_escalation -- -max_total_time=60
 
 fuzz-resolution:
 	cargo +nightly fuzz run --fuzz-dir contracts/resolution/fuzz main -- -max_total_time=60

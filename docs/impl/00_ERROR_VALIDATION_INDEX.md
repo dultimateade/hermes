@@ -32,7 +32,7 @@ catalogs identify contracts whose public errors still need full documentation.
 | migrate | [migrate.md](../errors/migrate.md) | Stub |
 | monitor | [monitor.md](../errors/monitor.md) | Stub |
 | oracles | [oracles.md](../errors/oracles.md) | Stub |
-| predictify-hybrid | [predictify-hybrid.md](../errors/predictify-hybrid.md) | Catalog |
+| hermes | [hermes.md](../errors/hermes.md) | Catalog |
 | reporting | [reporting.md](../errors/reporting.md) | Stub |
 | resolution | [resolution.md](../errors/resolution.md) | Stub |
 | validators | [validators.md](../errors/validators.md) | Stub |
@@ -58,7 +58,7 @@ do not yet have a dedicated contract error guide.
 | migrate | [`src/lib.rs`](../../contracts/migrate/src/lib.rs) | Stub |
 | monitor | [`src/errors.rs`](../../contracts/monitor/src/errors.rs) | Stub |
 | oracles | [`src/lib.rs`](../../contracts/oracles/src/lib.rs) | Stub |
-| predictify-hybrid | [`src/errors/mod.rs`](../../contracts/predictify-hybrid/src/errors/mod.rs), [`src/admin/mod.rs`](../../contracts/predictify-hybrid/src/admin/mod.rs) | Stub |
+| hermes | [`src/errors/mod.rs`](../../contracts/hermes/src/errors/mod.rs), [`src/admin/mod.rs`](../../contracts/hermes/src/admin/mod.rs) | Stub |
 | reporting | [`src/err.rs`](../../contracts/reporting/src/err.rs) | Stub |
 | resolution | [`src/errors.rs`](../../contracts/resolution/src/errors.rs) | Stub |
 | validators | [`src/errors.rs`](../../contracts/validators/src/errors.rs) | Stub |

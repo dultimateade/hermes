@@ -3,7 +3,7 @@
 //! These tests exercise boundary conditions that are tricky to hit through
 //! normal integration tests but are exactly the conditions a fuzzer would
 //! generate.  They complement the proptest suite in
-//! `predictify-hybrid/src/tests/dispute_open_fuzz.rs` with deterministic,
+//! `hermes/src/tests/dispute_open_fuzz.rs` with deterministic,
 //! readable regression tests.
 //!
 //! ## Coverage
@@ -22,7 +22,7 @@
 //! | `stake_cap_at_boundary_accepted`              | stake == cap is accepted (at-boundary)             |
 //! | `error_codes_stable`                          | all dispute error codes match frozen values        |
 
-use predictify_hybrid::{
+use hermes::{
     disputes::DisputeManager,
     storage::{AdminStorage, DataKey, MarketStateManager, TokenStorage},
     types::{Market, MarketState, OracleConfig, OracleProvider},
@@ -51,8 +51,8 @@ fn setup() -> (Env, Address, Address, Address) {
     env.mock_all_auths();
 
     let admin = Address::generate(&env);
-    let contract_id = env.register(predictify_hybrid::PredictifyHybrid, ());
-    let client = predictify_hybrid::PredictifyHybridClient::new(&env, &contract_id);
+    let contract_id = env.register(hermes::Hermes, ());
+    let client = hermes::HermesClient::new(&env, &contract_id);
     client.initialize(&admin, &Some(200i128), &None);
 
     // Register a Stellar Asset contract and wire it into the disputes contract.
@@ -129,7 +129,7 @@ fn make_market(
         bet_deadline: 0,
         dispute_window_seconds: dispute_window,
         winnings_swept: false,
-        timelock_config: predictify_hybrid::timelock::MarketTimelockConfig::default(),
+        timelock_config: hermes::timelock::MarketTimelockConfig::default(),
         dispute_stake_floor: None,
         max_participants: None,
         min_bet_amount: None,
@@ -347,7 +347,7 @@ fn dispute_before_end_time_rejected() {
         bet_deadline: 0,
         dispute_window_seconds: DISPUTE_PERIOD_SECS,
         winnings_swept: false,
-        timelock_config: predictify_hybrid::timelock::MarketTimelockConfig::default(),
+        timelock_config: hermes::timelock::MarketTimelockConfig::default(),
         dispute_stake_floor: None,
         max_participants: None,
         min_bet_amount: None,
@@ -543,7 +543,7 @@ fn test_zero_staked_market_dispute_processing() {
         bet_deadline: 0,
         dispute_window_seconds: DISPUTE_PERIOD_SECS,
         winnings_swept: false,
-        timelock_config: predictify_hybrid::timelock::MarketTimelockConfig::default(),
+        timelock_config: hermes::timelock::MarketTimelockConfig::default(),
         dispute_stake_floor: None,
         max_participants: None,
         min_bet_amount: None,

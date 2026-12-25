@@ -104,7 +104,7 @@ stellar contract invoke --id <RESOLUTION_CONTRACT_ID> --source-account deployer 
 
 Other admin-managed contracts can be deployed and initialized independently.
 `betting` is a library/event-surface crate, not a deployable contract.
-`predictify-hybrid` is a separate single-contract deployment option and is not
+`hermes` is a separate single-contract deployment option and is not
 part of the modular sequence.
 
 > The flags in the `invoke` examples mirror the on-chain parameter names. If

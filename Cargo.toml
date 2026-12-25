@@ -8,7 +8,7 @@ members = [
   "crates/hermes-errors",
   "crates/hermes-codegen",
   "contracts/*",
-  "contracts/predictify-hybrid/fuzz",
+  "contracts/hermes/fuzz",
   "contracts/disputes/fuzz",
   "contracts/resolution/fuzz",
   "contracts/fees/fuzz",

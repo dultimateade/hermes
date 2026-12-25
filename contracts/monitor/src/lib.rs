@@ -1,7 +1,7 @@
 //! # Monitor contract — per-account state caps
 //!
 //! The Monitor contract enforces **per-account hard caps** on three classes
-//! of on-chain activity within the Predictify platform:
+//! of on-chain activity within the Hermes platform:
 //!
 //! | Resource        | Default cap | Storage type   |
 //! |-----------------|-------------|----------------|
@@ -55,7 +55,7 @@ use soroban_sdk::{contract, contractimpl, Address, Env, Symbol};
 
 /// The Monitor contract.
 ///
-/// Deploy this contract alongside the core Predictify contracts to enforce
+/// Deploy this contract alongside the core Hermes contracts to enforce
 /// per-account state caps on bets, positions, and subscriptions.
 #[contract]
 pub struct MonitorContract;

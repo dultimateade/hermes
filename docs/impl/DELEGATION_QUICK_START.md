@@ -17,7 +17,7 @@ Cold Storage (Gets Credit & Winnings)
 ## Key Benefits
 
 ✅ **Security**: Keep high-value cold storage offline; operate from hot wallet
-✅ **Flexibility**: Delegator can still vote directly; delegate can self-revoke  
+✅ **Flexibility**: Delegator can still vote directly; delegate can self-revoke
 ✅ **Auditability**: Complete revocation history; events emitted for monitoring
 ✅ **Safety**: No self-delegation; no circular delegation chains
 
@@ -25,22 +25,22 @@ Cold Storage (Gets Credit & Winnings)
 
 ```rust
 // Establish delegation
-PredictifyHybrid::delegate_votes(env, cold_storage, hot_wallet)?;
+Hermes::delegate_votes(env, cold_storage, hot_wallet)?;
 
 // Check active delegate
-let delegate = PredictifyHybrid::get_active_delegate(env, cold_storage);
+let delegate = Hermes::get_active_delegate(env, cold_storage);
 
 // Revoke delegation
-PredictifyHybrid::unset_delegate(env, cold_storage, hot_wallet)?;
+Hermes::unset_delegate(env, cold_storage, hot_wallet)?;
 
 // Delegate self-disables
-PredictifyHybrid::revoke_delegation(env, cold_storage, hot_wallet)?;
+Hermes::revoke_delegation(env, cold_storage, hot_wallet)?;
 
 // Check delegation exists
-let exists = PredictifyHybrid::has_delegation(env, cold_storage, hot_wallet);
+let exists = Hermes::has_delegation(env, cold_storage, hot_wallet);
 
 // Get delegation history
-let history = PredictifyHybrid::get_revocation_history(env, cold_storage, hot_wallet)?;
+let history = Hermes::get_revocation_history(env, cold_storage, hot_wallet)?;
 ```
 
 ## Entry Points (7 Functions)
@@ -130,34 +130,34 @@ Step 8: Later, revoke with unset_delegate() if needed
 
 ### Cold Storage Revokes (Planned)
 ```rust
-PredictifyHybrid::unset_delegate(env, cold_storage, hot_wallet)?;
+Hermes::unset_delegate(env, cold_storage, hot_wallet)?;
 ```
 
 ### Hot Wallet Revokes (Emergency)
 ```rust
-PredictifyHybrid::revoke_delegation(env, cold_storage, hot_wallet)?;
+Hermes::revoke_delegation(env, cold_storage, hot_wallet)?;
 ```
 
 ### Hot Wallet Rotation
 ```rust
 // Old wallet revokes
-PredictifyHybrid::revoke_delegation(env, cold_storage, old_wallet)?;
+Hermes::revoke_delegation(env, cold_storage, old_wallet)?;
 // New wallet gets delegated
-PredictifyHybrid::delegate_votes(env, cold_storage, new_wallet)?;
+Hermes::delegate_votes(env, cold_storage, new_wallet)?;
 ```
 
 ## Monitoring
 
 ### Check Current Status
 ```rust
-if let Some(delegate) = PredictifyHybrid::get_active_delegate(env, cold_storage) {
+if let Some(delegate) = Hermes::get_active_delegate(env, cold_storage) {
     println!("Currently delegating to: {}", delegate);
 }
 ```
 
 ### Audit Trail
 ```rust
-let history = PredictifyHybrid::get_revocation_history(env, cold_storage, old_wallet)?;
+let history = Hermes::get_revocation_history(env, cold_storage, old_wallet)?;
 println!("Revocations: {}", history.len());
 ```
 

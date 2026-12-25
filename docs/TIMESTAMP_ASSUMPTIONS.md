@@ -72,11 +72,11 @@ recommendation applies.
 
 ---
 
-### 3. Admin Action Cooldown — `contracts/predictify-hybrid` (global)
+### 3. Admin Action Cooldown — `contracts/hermes` (global)
 
 | Property | Value |
 |---|---|
-| File | `contracts/predictify-hybrid/src/admin.rs` |
+| File | `contracts/hermes/src/admin.rs` |
 | Constant | `COOLDOWN_PERIOD = 86_400` (24 hours, hard-coded) |
 | Clock source | `env.ledger().timestamp()` |
 | Duration | 24 hours |
@@ -96,11 +96,11 @@ needed.
 
 ---
 
-### 4. Oracle Admin Cooldown — `contracts/predictify-hybrid`
+### 4. Oracle Admin Cooldown — `contracts/hermes`
 
 | Property | Value |
 |---|---|
-| File | `contracts/predictify-hybrid/src/admin.rs` — `OracleAdminState` |
+| File | `contracts/hermes/src/admin.rs` — `OracleAdminState` |
 | Constant | Stored as `OracleAdminState::cooldown_seconds` (default 0) |
 | Clock source | `env.ledger().timestamp()` |
 | Duration | Caller-configured |
@@ -110,11 +110,11 @@ Guards oracle configuration mutations. Same shape as the market admin cooldown
 
 ---
 
-### 5. Betting Admin Cooldown — `contracts/predictify-hybrid`
+### 5. Betting Admin Cooldown — `contracts/hermes`
 
 | Property | Value |
 |---|---|
-| File | `contracts/predictify-hybrid/src/admin.rs` — `BettingAdminState` |
+| File | `contracts/hermes/src/admin.rs` — `BettingAdminState` |
 | Constant | Stored as `BettingAdminState::cooldown_seconds` (default 0) |
 | Clock source | `env.ledger().timestamp()` |
 | Duration | Caller-configured |
@@ -124,11 +124,11 @@ cooldown (section 4). Same recommendation applies.
 
 ---
 
-### 6. Signer Rotation Cooldown — `contracts/predictify-hybrid`
+### 6. Signer Rotation Cooldown — `contracts/hermes`
 
 | Property | Value |
 |---|---|
-| File | `contracts/predictify-hybrid/src/admin.rs` — `SignerRotationState` |
+| File | `contracts/hermes/src/admin.rs` — `SignerRotationState` |
 | Constant | Stored as `SignerRotationState::cooldown_seconds` (default 0) |
 | Clock source | `env.ledger().timestamp()` |
 | Duration | Caller-configured |
@@ -137,11 +137,11 @@ Guards multisig signer key rotation. Same recommendation as sections 2–5.
 
 ---
 
-### 7. Threshold Rotation Delay — `contracts/predictify-hybrid`
+### 7. Threshold Rotation Delay — `contracts/hermes`
 
 | Property | Value |
 |---|---|
-| File | `contracts/predictify-hybrid/src/admin.rs` |
+| File | `contracts/hermes/src/admin.rs` |
 | Constant | `THRESHOLD_ROTATION_DELAY = 86_400` (24 hours) |
 | Clock source | `env.ledger().timestamp()` |
 | Duration | 24 hours |
@@ -158,11 +158,11 @@ gives time to detect and cancel a malicious or erroneous rotation.
 
 ---
 
-### 8. Admin Queued Action Expiry — `contracts/predictify-hybrid`
+### 8. Admin Queued Action Expiry — `contracts/hermes`
 
 | Property | Value |
 |---|---|
-| File | `contracts/predictify-hybrid/src/admin.rs` |
+| File | `contracts/hermes/src/admin.rs` |
 | Constant | Hard-coded: `expires_at = now + 86_400` (24 hours) |
 | Clock source | `env.ledger().timestamp()` |
 | Duration | 24 hours |
@@ -183,11 +183,11 @@ clarity.
 
 ---
 
-### 9. Resolution Cooldown — `contracts/predictify-hybrid`
+### 9. Resolution Cooldown — `contracts/hermes`
 
 | Property | Value |
 |---|---|
-| File | `contracts/predictify-hybrid/src/resolution.rs` — `MarketResolutionManager::check_resolution_cooldown` |
+| File | `contracts/hermes/src/resolution.rs` — `MarketResolutionManager::check_resolution_cooldown` |
 | Constant | Stored as `ResolutionCooldownSeconds` (default: absent → no guard) |
 | Clock source | `env.ledger().timestamp()` |
 | Duration | Caller-configured; absent means no cooldown |
@@ -205,11 +205,11 @@ the guard being trivially bypassed by timestamp drift.
 
 ---
 
-### 10. Market Resolution Timeout — `contracts/predictify-hybrid`
+### 10. Market Resolution Timeout — `contracts/hermes`
 
 | Property | Value |
 |---|---|
-| File | `contracts/predictify-hybrid/src/lib.rs` — `resolution_timeout_reached` |
+| File | `contracts/hermes/src/lib.rs` — `resolution_timeout_reached` |
 | Field | `Market::resolution_timeout` (seconds; default 86 400 / 24 h in most creation paths) |
 | Clock source | `env.ledger().timestamp()` |
 | Condition | `current_time >= market.end_time + resolution_timeout` |
@@ -236,11 +236,11 @@ inadvisable. For production markets, the 24-hour default is appropriate.
 
 ---
 
-### 11. Market Dispute Window — `contracts/predictify-hybrid`
+### 11. Market Dispute Window — `contracts/hermes`
 
 | Property | Value |
 |---|---|
-| File | `contracts/predictify-hybrid/src/disputes.rs` — `DisputeManager` |
+| File | `contracts/hermes/src/disputes.rs` — `DisputeManager` |
 | Constant | `DISPUTE_PERIOD_SECS = 86_400` (default); overridden by `Market::dispute_window_seconds` |
 | Clock source | `env.ledger().timestamp()` |
 | Condition | Dispute valid when `end_time <= now < end_time + dispute_window_seconds` |
@@ -260,11 +260,11 @@ meaningful challenge period.
 
 ---
 
-### 12. Dispute Timeout (Created/Expires) — `contracts/predictify-hybrid`
+### 12. Dispute Timeout (Created/Expires) — `contracts/hermes`
 
 | Property | Value |
 |---|---|
-| File | `contracts/predictify-hybrid/src/disputes.rs` — `DisputeManager::create_dispute_timeout` |
+| File | `contracts/hermes/src/disputes.rs` — `DisputeManager::create_dispute_timeout` |
 | Constant | Configured via `timeout_hours` parameter; extended by `DISPUTE_EXTENSION_HOURS` |
 | Clock source | `env.ledger().timestamp()` |
 | Condition | `expires_at = now + timeout_hours * 3600`; `extends_at += additional_hours * 3600` |
@@ -286,11 +286,11 @@ configured hours in real-world time."*
 
 ---
 
-### 13. Dispute Voting Window — `contracts/predictify-hybrid`
+### 13. Dispute Voting Window — `contracts/hermes`
 
 | Property | Value |
 |---|---|
-| File | `contracts/predictify-hybrid/src/disputes.rs` — voting escalation path |
+| File | `contracts/hermes/src/disputes.rs` — voting escalation path |
 | Constant | `voting_end = now + DISPUTE_EXTENSION_HOURS * 3600` |
 | Clock source | `env.ledger().timestamp()` |
 | Duration | `DISPUTE_EXTENSION_HOURS` hours (re-exported from `crate::config`) |
@@ -306,11 +306,11 @@ ledger-time deadline, not a wall-clock guarantee.
 
 ---
 
-### 14. Recovery Timelock — `contracts/predictify-hybrid`
+### 14. Recovery Timelock — `contracts/hermes`
 
 | Property | Value |
 |---|---|
-| File | `contracts/predictify-hybrid/src/recovery.rs` — `RecoveryTimelockConfig` |
+| File | `contracts/hermes/src/recovery.rs` — `RecoveryTimelockConfig` |
 | Constants | `DEFAULT = 86 400 s`, `MIN = 3 600 s`, `MAX = 604 800 s` (7 days) |
 | Clock source | `env.ledger().timestamp()` |
 | Condition | `execute_after = initiated_at + timelock_seconds`; execution blocked while `now < execute_after` |
@@ -367,11 +367,11 @@ added.
 
 ---
 
-### 16. Unclaimed Reward Claim Period — `contracts/predictify-hybrid`
+### 16. Unclaimed Reward Claim Period — `contracts/hermes`
 
 | Property | Value |
 |---|---|
-| File | `contracts/predictify-hybrid/src/recovery.rs` |
+| File | `contracts/hermes/src/recovery.rs` |
 | Constant | `DEFAULT_UNCLAIMED_CLAIM_PERIOD_SECONDS = 90 * 24 * 60 * 60` (90 days) |
 | Clock source | `env.ledger().timestamp()` |
 | Condition | Unclaimed rewards become recoverable after 90 ledger-time days |
@@ -382,11 +382,11 @@ added.
 
 ---
 
-### 17. Market Pause Cooldown and Duration — `contracts/predictify-hybrid`
+### 17. Market Pause Cooldown and Duration — `contracts/hermes`
 
 | Property | Value |
 |---|---|
-| File | `contracts/predictify-hybrid/src/markets.rs` — `PauseManager` |
+| File | `contracts/hermes/src/markets.rs` — `PauseManager` |
 | Constants | `MIN_UNPAUSE_COOLOFF_SECONDS = 3_600`, `MAX_PAUSE_DURATION_HOURS = 168` (7 days), `MIN_PAUSE_DURATION_HOURS = 1` |
 | Clock source | `env.ledger().timestamp()` |
 
@@ -420,7 +420,7 @@ field. It does not use timestamps for any guard. No action needed.
 |---|---|---|---|---|---|
 | 1 | Admin cooldown (admin contract) | Configurable | Timestamp | Proportional to value | No |
 | 2 | Admin cooldown (markets contract) | Configurable | Timestamp | Proportional to value | No |
-| 3 | Admin cooldown (predictify-hybrid) | 24 h fixed | Timestamp | Negligible | No |
+| 3 | Admin cooldown (hermes) | 24 h fixed | Timestamp | Negligible | No |
 | 4 | Oracle admin cooldown | Configurable | Timestamp | Proportional to value | No |
 | 5 | Betting admin cooldown | Configurable | Timestamp | Proportional to value | No |
 | 6 | Signer rotation cooldown | Configurable | Timestamp | Proportional to value | No |

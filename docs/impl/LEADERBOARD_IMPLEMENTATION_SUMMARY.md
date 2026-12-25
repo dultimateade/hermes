@@ -2,7 +2,7 @@
 
 ## Overview
 
-The top-N market leaderboard feature has been **fully implemented** for the Predictify hybrid prediction market contract. This document provides a comprehensive overview of the implementation, verification, and acceptance criteria validation.
+The top-N market leaderboard feature has been **fully implemented** for the Hermes prediction market contract. This document provides a comprehensive overview of the implementation, verification, and acceptance criteria validation.
 
 ## Implementation Status: ✅ COMPLETE
 
@@ -23,7 +23,7 @@ All requirements have been met:
 
 ### 1. Data Structure (`MarketLeaderboard`)
 
-**Location**: `contracts/predictify-hybrid/src/market_analytics.rs` (lines 593-850)
+**Location**: `contracts/hermes/src/market_analytics.rs` (lines 593-850)
 
 The leaderboard is implemented as a **bounded min-heap** maintaining the top N participants by cumulative stake per market.
 
@@ -32,13 +32,13 @@ The leaderboard is implemented as a **bounded min-heap** maintaining the top N p
 - **Max Capacity**: 50 entries (configurable, capped at `MAX_MARKET_LEADERBOARD_CAPACITY`)
 - **Ranking Key**: Cumulative stake (descending)
 - **Tie-breaker**: Earlier timestamp (first-bettor advantage)
-- **Complexity**: 
+- **Complexity**:
   - Insert/Update: O(N) where N ≤ 50 (bounded constant time)
   - Read: O(N log N) for sorting, O(N) for iteration (bounded)
 
 ### 2. Entry Type (`MarketLeaderboardEntry`)
 
-**Location**: `contracts/predictify-hybrid/src/types.rs` (lines 1390-1423)
+**Location**: `contracts/hermes/src/types.rs` (lines 1390-1423)
 
 ```rust
 pub struct MarketLeaderboardEntry {
@@ -51,14 +51,14 @@ pub struct MarketLeaderboardEntry {
 
 ### 3. Storage Configuration
 
-**Location**: `contracts/predictify-hybrid/src/storage.rs`
+**Location**: `contracts/hermes/src/storage.rs`
 
 ```rust
 pub const MAX_MARKET_LEADERBOARD_CAPACITY: u32 = 50;
 
 pub enum DataKey {
     // ... other keys ...
-    
+
     /// Stores a `Vec<MarketLeaderboardEntry>` (max 50 entries)
     /// for a specific market, ranked by cumulative stake.
     MarketLeaderboard(Symbol),
@@ -126,7 +126,7 @@ pub fn top_by_stake(
 
 ### 1. Place Bet Hook
 
-**Location**: `contracts/predictify-hybrid/src/bets.rs` (lines 424-444)
+**Location**: `contracts/hermes/src/bets.rs` (lines 424-444)
 
 ```rust
 // ── Per-market leaderboard update ─────────────────────────────────────
@@ -153,7 +153,7 @@ pub fn top_by_stake(
 
 ### 2. Public API
 
-**Location**: `contracts/predictify-hybrid/src/lib.rs` (lines 8332-8358)
+**Location**: `contracts/hermes/src/lib.rs` (lines 8332-8358)
 
 ```rust
 /// Get the top-N participants in a specific market, ranked by cumulative stake.
@@ -176,7 +176,7 @@ pub fn get_market_leaderboard(
 
 ## Test Suite
 
-**Location**: `contracts/predictify-hybrid/src/market_leaderboard_tests.rs`
+**Location**: `contracts/hermes/src/market_leaderboard_tests.rs`
 
 ### Test Coverage (19 tests)
 
@@ -203,14 +203,14 @@ pub fn get_market_leaderboard(
 
 ### Edge Cases Covered
 
-✅ Empty leaderboard  
-✅ Single entry  
-✅ Capacity boundaries (1, 50, 51+)  
-✅ Ties (equal stake, timestamp tie-breaker)  
-✅ Updates (existing user)  
-✅ Zero stake  
-✅ i128::MAX stake  
-✅ Market isolation  
+✅ Empty leaderboard
+✅ Single entry
+✅ Capacity boundaries (1, 50, 51+)
+✅ Ties (equal stake, timestamp tie-breaker)
+✅ Updates (existing user)
+✅ Zero stake
+✅ i128::MAX stake
+✅ Market isolation
 
 ---
 
@@ -305,24 +305,24 @@ let cap = capacity.min(MAX_MARKET_LEADERBOARD_CAPACITY).max(1);
 
 ### Inline Comments
 
-✅ Algorithm steps documented  
-✅ Complexity analysis included  
-✅ Parameter descriptions complete  
-✅ Return value semantics clear  
-✅ Edge cases noted  
+✅ Algorithm steps documented
+✅ Complexity analysis included
+✅ Parameter descriptions complete
+✅ Return value semantics clear
+✅ Edge cases noted
 
 ### API Documentation
 
-✅ Public function rustdoc complete  
-✅ Examples provided  
-✅ Error conditions documented  
-✅ Security considerations noted  
+✅ Public function rustdoc complete
+✅ Examples provided
+✅ Error conditions documented
+✅ Security considerations noted
 
 ### Module-Level Documentation
 
-✅ Design rationale explained  
-✅ Storage keys documented  
-✅ Public surface summarized  
+✅ Design rationale explained
+✅ Storage keys documented
+✅ Public surface summarized
 
 ---
 
@@ -394,13 +394,13 @@ To verify the leaderboard feature once compilation issues are resolved:
 
 ```bash
 # Run all leaderboard tests
-cargo test -p predictify-hybrid leaderboard
+cargo test -p hermes leaderboard
 
 # Run with output
-cargo test -p predictify-hybrid leaderboard -- --nocapture
+cargo test -p hermes leaderboard -- --nocapture
 
 # Run specific test
-cargo test -p predictify-hybrid leaderboard_heap_size_never_exceeds_capacity
+cargo test -p hermes leaderboard_heap_size_never_exceeds_capacity
 ```
 
 **Expected Output**: All 19 tests pass.
@@ -436,6 +436,6 @@ The market leaderboard feature is **fully implemented**, **thoroughly tested**, 
 
 ---
 
-**Implementation Date**: 2026-07-27  
-**Status**: ✅ COMPLETE  
-**Next Action**: Fix unrelated compilation errors in codebase, then run full test suite  
+**Implementation Date**: 2026-07-27
+**Status**: ✅ COMPLETE
+**Next Action**: Fix unrelated compilation errors in codebase, then run full test suite
